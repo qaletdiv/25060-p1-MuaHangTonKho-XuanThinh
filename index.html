@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản lý sản phẩm</title>
+  <title>Quản lý tồn kho</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -14,32 +14,69 @@
     <div class="navbar-brand">
       <h2>Quản lý sản phẩm</h2>
     </div>
-    <nav class="navbar-menu">
-      <a href="#" class="active">Sản phẩm</a>
-      <a href="admin.html">Nhà cung cấp</a>
-      <a href="auth.html">Đăng nhập</a>
+
+    <nav class="navbar-menu" aria-label="Điều hướng chính">
+      <p id="textUser"></p>
+
+
+
+
+
+      <a href="auth.html" id="logout">Đăng xuất</a>
     </nav>
   </header>
+  <main>
+    <div class="container-page">
+      <a href="#products" data-page-link="products">Sản phẩm</a>
+      <a href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
+    </div>
+    <section id="products" class="page-content" aria-labelledby="products-title">
 
-  <h1>Quản lý sản phẩm</h1>
-  <button class="add-button" id="addProducts">Thêm sản phẩm</button>
+      <h1 id="products-title">Quản lý sản phẩm</h1>
+      <button class="add-button" type="button" id="addProducts">Thêm sản phẩm</button>
 
-  <p id="message" role="status" aria-live="polite"></p>
+      <p id="message" role="status" aria-live="polite"></p>
 
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Tên</th>
-        <th>Giá</th>
-        <th>Hình ảnh</th>
-        <th>Thao tác</th>
-      </tr>
-    </thead>
-    <tbody id="product">
-      <!-- Product Appearence -->
-    </tbody>
-  </table>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tên</th>
+              <th>Giá</th>
+              <th>Hình ảnh</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="product">
+            <!-- Product rows are rendered here. -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="admin-page" class="page-content" aria-labelledby="admin-title" hidden>
+      <h1 id="admin-title">Quản lý nhà cung cấp</h1>
+      <button class="add-button" type="button" id="addAdmin">Thêm nhà cung cấp</button>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tên nhà cung cấp</th>
+              <th>Email</th>
+              <th>Địa chỉ</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin">
+            <!-- Supplier rows are rendered here. -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
   <div class="modal" id="productModal" hidden>
     <div class="modal-content">
@@ -75,6 +112,8 @@
     </div>
   </div>
   <script src="main.js"></script>
+  <script src="product.js"></script>
+  <script src="admin.js"></script>
 </body>
 
 </html>

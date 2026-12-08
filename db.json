@@ -1199,21 +1199,21 @@
       "name": "Công ty TechWorld",
       "email": "contact@techworld.vn",
       "password": "Tech234567",
-      "Địa chỉ": "Thành phố Hồ Chí Minh"
+      "address": "Thành phố Hồ Chí Minh"
     },
     {
       "id": "2",
       "name": "Thiết bị Sao Mai",
       "email": "hello@saomai.vn",
       "password": "SaoMai2347467",
-      "Địa chỉ": "Hà Nội"
+      "address": "Hà Nội"
     },
     {
       "id": "3",
       "name": "Phụ kiện Minh Phát",
       "email": "sales@minhphat.vn",
       "password": "Minh Phát124467",
-      "Địa chỉ": "Đà Nẵng"
+      "address": "Đà Nẵng"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
