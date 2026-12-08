@@ -1,0 +1,22 @@
+.admin-content {
+  padding: 28px 30px;
+}
+
+.admin-content h1 {
+  margin: 0 0 25px;
+}
+
+.admin-content .add-button {
+  margin: 0 0 4px;
+}
+
+.admin-content table {
+  margin-top: 16px;
+}
+
+@media (max-width: 560px) {
+  .admin-content {
+    overflow-x: auto;
+    padding: 24px 16px;
+  }
+}

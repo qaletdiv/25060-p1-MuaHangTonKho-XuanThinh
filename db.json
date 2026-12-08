@@ -1,0 +1,1220 @@
+{
+  "products": [
+    {
+      "id": "2",
+      "title": "Eyeshadow Palette with Mirror",
+      "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+      "category": "beauty",
+      "price": 19.99,
+      "discountPercentage": 18.19,
+      "rating": 2.86,
+      "stock": 34,
+      "tags": [
+        "beauty",
+        "eyeshadow"
+      ],
+      "brand": "Glamour Beauty",
+      "sku": "BEA-GLA-EYE-002",
+      "weight": 9,
+      "dimensions": {
+        "width": 9.26,
+        "height": 22.47,
+        "depth": 27.67
+      },
+      "warrantyInformation": "1 year warranty",
+      "shippingInformation": "Ships in 2 weeks",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Savannah Gomez",
+          "reviewerEmail": "savannah.gomez@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Awesome product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Christian Perez",
+          "reviewerEmail": "christian.perez@x.dummyjson.com"
+        },
+        {
+          "rating": 1,
+          "comment": "Poor quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nicholas Bailey",
+          "reviewerEmail": "nicholas.bailey@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 20,
+      "meta": {
+        "createdAt": "2024-12-03T11:29:45.706Z",
+        "updatedAt": "2025-08-24T16:52:47.806Z",
+        "barcode": "9170275171413",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp"
+    },
+    {
+      "id": "3",
+      "title": "Powder Canister",
+      "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+      "category": "beauty",
+      "price": 14.99,
+      "discountPercentage": 9.84,
+      "rating": 4.64,
+      "stock": 89,
+      "tags": [
+        "beauty",
+        "face powder"
+      ],
+      "brand": "Velvet Touch",
+      "sku": "BEA-VEL-POW-003",
+      "weight": 8,
+      "dimensions": {
+        "width": 29.27,
+        "height": 27.93,
+        "depth": 20.59
+      },
+      "warrantyInformation": "3 months warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Would buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Alexander Jones",
+          "reviewerEmail": "alexander.jones@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Highly impressed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Elijah Cruz",
+          "reviewerEmail": "elijah.cruz@x.dummyjson.com"
+        },
+        {
+          "rating": 1,
+          "comment": "Very dissatisfied!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Avery Perez",
+          "reviewerEmail": "avery.perez@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 22,
+      "meta": {
+        "createdAt": "2025-01-08T18:30:12.844Z",
+        "updatedAt": "2025-11-26T14:49:26.980Z",
+        "barcode": "8418883906837",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp"
+    },
+    {
+      "id": "4",
+      "title": "Red Lipstick",
+      "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+      "category": "beauty",
+      "price": 11.99,
+      "discountPercentage": 12.16,
+      "rating": 4.36,
+      "stock": 91,
+      "tags": [
+        "beauty",
+        "lipstick"
+      ],
+      "brand": "Chic Cosmetics",
+      "sku": "BEA-CHI-LIP-004",
+      "weight": 1,
+      "dimensions": {
+        "width": 18.11,
+        "height": 28.38,
+        "depth": 22.17
+      },
+      "warrantyInformation": "3 year warranty",
+      "shippingInformation": "Ships in 1 week",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Liam Garcia",
+          "reviewerEmail": "liam.garcia@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Ruby Andrews",
+          "reviewerEmail": "ruby.andrews@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Would buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Clara Berry",
+          "reviewerEmail": "clara.berry@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 40,
+      "meta": {
+        "createdAt": "2025-11-22T23:28:00.911Z",
+        "updatedAt": "2026-01-26T01:31:40.721Z",
+        "barcode": "9467746727219",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": "data:image/webp;base64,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",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp"
+    },
+    {
+      "id": "5",
+      "title": "Red Nail Polish",
+      "description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+      "category": "beauty",
+      "price": 8.99,
+      "discountPercentage": 11.44,
+      "rating": 4.32,
+      "stock": 79,
+      "tags": [
+        "beauty",
+        "nail polish"
+      ],
+      "brand": "Nail Couture",
+      "sku": "BEA-NAI-NAI-005",
+      "weight": 8,
+      "dimensions": {
+        "width": 21.63,
+        "height": 16.48,
+        "depth": 29.84
+      },
+      "warrantyInformation": "1 month warranty",
+      "shippingInformation": "Ships overnight",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 2,
+          "comment": "Poor quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Benjamin Wilson",
+          "reviewerEmail": "benjamin.wilson@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Liam Smith",
+          "reviewerEmail": "liam.smith@x.dummyjson.com"
+        },
+        {
+          "rating": 1,
+          "comment": "Very unhappy with my purchase!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Clara Berry",
+          "reviewerEmail": "clara.berry@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 22,
+      "meta": {
+        "createdAt": "2025-10-03T07:39:53.470Z",
+        "updatedAt": "2026-04-24T00:21:44.635Z",
+        "barcode": "4063010628104",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/thumbnail.webp"
+    },
+    {
+      "id": "14",
+      "title": "Knoll Saarinen Executive Conference Chair",
+      "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+      "category": "furniture",
+      "price": 500.99,
+      "discountPercentage": 2.01,
+      "rating": 4.88,
+      "stock": 26,
+      "tags": [
+        "furniture",
+        "office chairs"
+      ],
+      "brand": "Knoll",
+      "sku": "FUR-KNO-KNO-014",
+      "weight": 10,
+      "dimensions": {
+        "width": 13.81,
+        "height": 7.5,
+        "depth": 5.62
+      },
+      "warrantyInformation": "2 year warranty",
+      "shippingInformation": "Ships overnight",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 2,
+          "comment": "Waste of money!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Ella Cook",
+          "reviewerEmail": "ella.cook@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Very dissatisfied!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Clara Berry",
+          "reviewerEmail": "clara.berry@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Would buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Elena Long",
+          "reviewerEmail": "elena.long@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "60 days return policy",
+      "minimumOrderQuantity": 5,
+      "meta": {
+        "createdAt": "2025-07-05T18:32:17.642Z",
+        "updatedAt": "2025-09-13T11:11:13.923Z",
+        "barcode": "8919386859966",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/thumbnail.webp"
+    },
+    {
+      "id": "16",
+      "title": "Apple",
+      "description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes.",
+      "category": "groceries",
+      "price": 2,
+      "discountPercentage": 12.62,
+      "rating": 4.19,
+      "stock": 8,
+      "tags": [
+        "fruits"
+      ],
+      "sku": "GRO-BRD-APP-016",
+      "weight": 9,
+      "dimensions": {
+        "width": 13.66,
+        "height": 11.01,
+        "depth": 9.73
+      },
+      "warrantyInformation": "3 year warranty",
+      "shippingInformation": "Ships in 2 weeks",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Very satisfied!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Sophia Brown",
+          "reviewerEmail": "sophia.brown@x.dummyjson.com"
+        },
+        {
+          "rating": 1,
+          "comment": "Very dissatisfied!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Scarlett Bowman",
+          "reviewerEmail": "scarlett.bowman@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Very unhappy with my purchase!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "William Gonzalez",
+          "reviewerEmail": "william.gonzalez@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "90 days return policy",
+      "minimumOrderQuantity": 7,
+      "meta": {
+        "createdAt": "2026-03-03T03:28:19.029Z",
+        "updatedAt": "2026-04-21T05:42:48.171Z",
+        "barcode": "7962803553314",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp"
+    },
+    {
+      "id": "17",
+      "title": "Beef Steak",
+      "description": "High-quality beef steak, great for grilling or cooking to your preferred level of doneness.",
+      "category": "groceries",
+      "price": 12.99,
+      "discountPercentage": 9.61,
+      "rating": 4.47,
+      "stock": 86,
+      "tags": [
+        "meat"
+      ],
+      "sku": "GRO-BRD-BEE-017",
+      "weight": 10,
+      "dimensions": {
+        "width": 18.9,
+        "height": 5.77,
+        "depth": 18.57
+      },
+      "warrantyInformation": "3 year warranty",
+      "shippingInformation": "Ships overnight",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 3,
+          "comment": "Would not recommend!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Eleanor Tyler",
+          "reviewerEmail": "eleanor.tyler@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Fast shipping!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Alexander Jones",
+          "reviewerEmail": "alexander.jones@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Great value for money!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Natalie Harris",
+          "reviewerEmail": "natalie.harris@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "60 days return policy",
+      "minimumOrderQuantity": 43,
+      "meta": {
+        "createdAt": "2024-10-02T14:03:32.118Z",
+        "updatedAt": "2025-10-24T16:51:22.869Z",
+        "barcode": "5640063409695",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/beef-steak/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/beef-steak/thumbnail.webp"
+    },
+    {
+      "id": "18",
+      "title": "Cat Food",
+      "description": "Nutritious cat food formulated to meet the dietary needs of your feline friend.",
+      "category": "groceries",
+      "price": 8.99,
+      "discountPercentage": 9.58,
+      "rating": 3.13,
+      "stock": 46,
+      "tags": [
+        "pet supplies",
+        "cat food"
+      ],
+      "sku": "GRO-BRD-FOO-018",
+      "weight": 10,
+      "dimensions": {
+        "width": 18.08,
+        "height": 9.26,
+        "depth": 21.86
+      },
+      "warrantyInformation": "1 year warranty",
+      "shippingInformation": "Ships overnight",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 3,
+          "comment": "Would not recommend!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Noah Lewis",
+          "reviewerEmail": "noah.lewis@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Very unhappy with my purchase!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Ruby Andrews",
+          "reviewerEmail": "ruby.andrews@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Very disappointed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Ethan Thompson",
+          "reviewerEmail": "ethan.thompson@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 18,
+      "meta": {
+        "createdAt": "2025-02-18T18:35:51.211Z",
+        "updatedAt": "2026-08-16T13:50:03.194Z",
+        "barcode": "1483991328610",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/cat-food/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cat-food/thumbnail.webp"
+    },
+    {
+      "id": "19",
+      "title": "Chicken Meat",
+      "description": "Fresh and tender chicken meat, suitable for various culinary preparations.",
+      "category": "groceries",
+      "price": 9.99,
+      "discountPercentage": 13.7,
+      "rating": 3.19,
+      "stock": 97,
+      "tags": [
+        "meat"
+      ],
+      "sku": "GRO-BRD-CHI-019",
+      "weight": 1,
+      "dimensions": {
+        "width": 11.03,
+        "height": 22.11,
+        "depth": 16.01
+      },
+      "warrantyInformation": "1 year warranty",
+      "shippingInformation": "Ships in 1 month",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Mateo Bennett",
+          "reviewerEmail": "mateo.bennett@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Highly recommended!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Jackson Evans",
+          "reviewerEmail": "jackson.evans@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Not worth the price!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Sadie Morales",
+          "reviewerEmail": "sadie.morales@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 22,
+      "meta": {
+        "createdAt": "2026-02-15T02:18:37.851Z",
+        "updatedAt": "2026-03-15T17:47:08.150Z",
+        "barcode": "8829514594521",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/1.webp",
+        "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/2.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/thumbnail.webp"
+    },
+    {
+      "id": "20",
+      "title": "Cooking Oil",
+      "description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications.",
+      "category": "groceries",
+      "price": 4.99,
+      "discountPercentage": 9.33,
+      "rating": 4.8,
+      "stock": 10,
+      "tags": [
+        "cooking essentials"
+      ],
+      "sku": "GRO-BRD-COO-020",
+      "weight": 5,
+      "dimensions": {
+        "width": 19.95,
+        "height": 27.54,
+        "depth": 24.86
+      },
+      "warrantyInformation": "Lifetime warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Very happy with my purchase!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Victoria McDonald",
+          "reviewerEmail": "victoria.mcdonald@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Would not recommend!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Hazel Evans",
+          "reviewerEmail": "hazel.evans@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Would buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Zoe Bennett",
+          "reviewerEmail": "zoe.bennett@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 46,
+      "meta": {
+        "createdAt": "2025-09-25T15:34:34.194Z",
+        "updatedAt": "2025-12-10T00:52:49.501Z",
+        "barcode": "4874727824518",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/thumbnail.webp"
+    },
+    {
+      "id": "21",
+      "title": "Cucumber",
+      "description": "Crisp and hydrating cucumbers, ideal for salads, snacks, or as a refreshing side.",
+      "category": "groceries",
+      "price": 1.49,
+      "discountPercentage": 0.16,
+      "rating": 4.07,
+      "stock": 84,
+      "tags": [
+        "vegetables"
+      ],
+      "sku": "GRO-BRD-CUC-021",
+      "weight": 4,
+      "dimensions": {
+        "width": 12.8,
+        "height": 28.38,
+        "depth": 21.34
+      },
+      "warrantyInformation": "2 year warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Lincoln Kelly",
+          "reviewerEmail": "lincoln.kelly@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Great value for money!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Savannah Gomez",
+          "reviewerEmail": "savannah.gomez@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Poor quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "James Davis",
+          "reviewerEmail": "james.davis@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 2,
+      "meta": {
+        "createdAt": "2025-01-12T11:53:56.805Z",
+        "updatedAt": "2025-03-07T00:03:35.835Z",
+        "barcode": "5300066378225",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/cucumber/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cucumber/thumbnail.webp"
+    },
+    {
+      "id": "22",
+      "title": "Dog Food",
+      "description": "Specially formulated dog food designed to provide essential nutrients for your canine companion.",
+      "category": "groceries",
+      "price": 10.99,
+      "discountPercentage": 10.27,
+      "rating": 4.55,
+      "stock": 71,
+      "tags": [
+        "pet supplies",
+        "dog food"
+      ],
+      "sku": "GRO-BRD-FOO-022",
+      "weight": 10,
+      "dimensions": {
+        "width": 16.93,
+        "height": 27.15,
+        "depth": 9.29
+      },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Excellent quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nicholas Edwards",
+          "reviewerEmail": "nicholas.edwards@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Awesome product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Zachary Lee",
+          "reviewerEmail": "zachary.lee@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nova Cooper",
+          "reviewerEmail": "nova.cooper@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "60 days return policy",
+      "minimumOrderQuantity": 43,
+      "meta": {
+        "createdAt": "2025-07-10T03:33:14.471Z",
+        "updatedAt": "2026-05-15T13:09:53.695Z",
+        "barcode": "5906686116469",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/dog-food/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/dog-food/thumbnail.webp"
+    },
+    {
+      "id": "23",
+      "title": "Eggs",
+      "description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast.",
+      "category": "groceries",
+      "price": 2.99,
+      "discountPercentage": 11.05,
+      "rating": 2.53,
+      "stock": 9,
+      "tags": [
+        "dairy"
+      ],
+      "sku": "GRO-BRD-EGG-023",
+      "weight": 2,
+      "dimensions": {
+        "width": 11.42,
+        "height": 7.44,
+        "depth": 16.95
+      },
+      "warrantyInformation": "1 week warranty",
+      "shippingInformation": "Ships in 1 week",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 3,
+          "comment": "Disappointing product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Penelope King",
+          "reviewerEmail": "penelope.king@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Poor quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Eleanor Tyler",
+          "reviewerEmail": "eleanor.tyler@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Very pleased!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Benjamin Foster",
+          "reviewerEmail": "benjamin.foster@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 32,
+      "meta": {
+        "createdAt": "2026-02-06T14:03:24.867Z",
+        "updatedAt": "2026-08-20T05:44:35.354Z",
+        "barcode": "3478638588469",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/eggs/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/eggs/thumbnail.webp"
+    },
+    {
+      "id": "24",
+      "title": "Fish Steak",
+      "description": "Quality fish steak, suitable for grilling, baking, or pan-searing.",
+      "category": "groceries",
+      "price": 14.99,
+      "discountPercentage": 4.23,
+      "rating": 3.78,
+      "stock": 74,
+      "tags": [
+        "seafood"
+      ],
+      "sku": "GRO-BRD-FIS-024",
+      "weight": 6,
+      "dimensions": {
+        "width": 14.95,
+        "height": 26.31,
+        "depth": 11.27
+      },
+      "warrantyInformation": "1 month warranty",
+      "shippingInformation": "Ships in 3-5 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 2,
+          "comment": "Would not buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Caleb Perkins",
+          "reviewerEmail": "caleb.perkins@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Excellent quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Isabella Jackson",
+          "reviewerEmail": "isabella.jackson@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Great value for money!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nathan Dixon",
+          "reviewerEmail": "nathan.dixon@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "60 days return policy",
+      "minimumOrderQuantity": 50,
+      "meta": {
+        "createdAt": "2025-05-24T22:00:13.090Z",
+        "updatedAt": "2025-12-05T01:25:43.902Z",
+        "barcode": "9595036192098",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/fish-steak/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/fish-steak/thumbnail.webp"
+    },
+    {
+      "id": "25",
+      "title": "Green Bell Pepper",
+      "description": "Fresh and vibrant green bell pepper, perfect for adding color and flavor to your dishes.",
+      "category": "groceries",
+      "price": 1.29,
+      "discountPercentage": 0.16,
+      "rating": 3.25,
+      "stock": 33,
+      "tags": [
+        "vegetables"
+      ],
+      "sku": "GRO-BRD-GRE-025",
+      "weight": 2,
+      "dimensions": {
+        "width": 15.33,
+        "height": 26.65,
+        "depth": 14.44
+      },
+      "warrantyInformation": "1 month warranty",
+      "shippingInformation": "Ships in 1 week",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Highly recommended!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Avery Carter",
+          "reviewerEmail": "avery.carter@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Would not recommend!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Henry Hill",
+          "reviewerEmail": "henry.hill@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Excellent quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Addison Wright",
+          "reviewerEmail": "addison.wright@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 12,
+      "meta": {
+        "createdAt": "2024-12-16T06:21:20.741Z",
+        "updatedAt": "2025-03-26T10:22:41.216Z",
+        "barcode": "2365227493323",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/thumbnail.webp"
+    },
+    {
+      "id": "26",
+      "title": "Green Chili Pepper",
+      "description": "Spicy green chili pepper, ideal for adding heat to your favorite recipes.",
+      "category": "groceries",
+      "price": 0.99,
+      "discountPercentage": 1,
+      "rating": 3.66,
+      "stock": 3,
+      "tags": [
+        "vegetables"
+      ],
+      "sku": "GRO-BRD-GRE-026",
+      "weight": 7,
+      "dimensions": {
+        "width": 15.38,
+        "height": 18.12,
+        "depth": 19.92
+      },
+      "warrantyInformation": "2 year warranty",
+      "shippingInformation": "Ships in 1 week",
+      "availabilityStatus": "Low Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Great product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Luna Russell",
+          "reviewerEmail": "luna.russell@x.dummyjson.com"
+        },
+        {
+          "rating": 1,
+          "comment": "Waste of money!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Noah Lewis",
+          "reviewerEmail": "noah.lewis@x.dummyjson.com"
+        },
+        {
+          "rating": 3,
+          "comment": "Very disappointed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Clara Berry",
+          "reviewerEmail": "clara.berry@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 39,
+      "meta": {
+        "createdAt": "2025-08-13T07:35:11.030Z",
+        "updatedAt": "2026-07-07T04:30:44.059Z",
+        "barcode": "9335000538563",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/green-chili-pepper/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/green-chili-pepper/thumbnail.webp"
+    },
+    {
+      "id": "27",
+      "title": "Honey Jar",
+      "description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+      "category": "groceries",
+      "price": 6.99,
+      "discountPercentage": 14.4,
+      "rating": 3.97,
+      "stock": 34,
+      "tags": [
+        "condiments"
+      ],
+      "sku": "GRO-BRD-HON-027",
+      "weight": 2,
+      "dimensions": {
+        "width": 9.28,
+        "height": 21.72,
+        "depth": 17.74
+      },
+      "warrantyInformation": "1 month warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 1,
+          "comment": "Very disappointed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Autumn Gomez",
+          "reviewerEmail": "autumn.gomez@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Highly impressed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Benjamin Wilson",
+          "reviewerEmail": "benjamin.wilson@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Very disappointed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nicholas Edwards",
+          "reviewerEmail": "nicholas.edwards@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "90 days return policy",
+      "minimumOrderQuantity": 47,
+      "meta": {
+        "createdAt": "2024-09-24T17:38:48.991Z",
+        "updatedAt": "2025-01-10T02:20:32.078Z",
+        "barcode": "6354306346329",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/honey-jar/thumbnail.webp"
+    },
+    {
+      "id": "28",
+      "title": "Ice Cream",
+      "description": "Creamy and delicious ice cream, available in various flavors for a delightful treat.",
+      "category": "groceries",
+      "price": 5.49,
+      "discountPercentage": 8.69,
+      "rating": 3.39,
+      "stock": 27,
+      "tags": [
+        "desserts"
+      ],
+      "sku": "GRO-BRD-CRE-028",
+      "weight": 1,
+      "dimensions": {
+        "width": 14.83,
+        "height": 15.07,
+        "depth": 24.2
+      },
+      "warrantyInformation": "1 month warranty",
+      "shippingInformation": "Ships in 2 weeks",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Very pleased!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Elijah Cruz",
+          "reviewerEmail": "elijah.cruz@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Excellent quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Jace Smith",
+          "reviewerEmail": "jace.smith@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Highly impressed!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Sadie Morales",
+          "reviewerEmail": "sadie.morales@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 42,
+      "meta": {
+        "createdAt": "2025-10-23T18:27:08.836Z",
+        "updatedAt": "2025-11-04T01:48:01.853Z",
+        "barcode": "0788954559076",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/ice-cream/1.webp",
+        "https://cdn.dummyjson.com/product-images/groceries/ice-cream/2.webp",
+        "https://cdn.dummyjson.com/product-images/groceries/ice-cream/3.webp",
+        "https://cdn.dummyjson.com/product-images/groceries/ice-cream/4.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/thumbnail.webp"
+    },
+    {
+      "id": "29",
+      "title": "Juice",
+      "description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+      "category": "groceries",
+      "price": 3.99,
+      "discountPercentage": 12.06,
+      "rating": 3.94,
+      "stock": 50,
+      "tags": [
+        "beverages"
+      ],
+      "sku": "GRO-BRD-JUI-029",
+      "weight": 1,
+      "dimensions": {
+        "width": 18.56,
+        "height": 21.46,
+        "depth": 28.02
+      },
+      "warrantyInformation": "6 months warranty",
+      "shippingInformation": "Ships in 1 week",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Excellent quality!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nolan Gonzalez",
+          "reviewerEmail": "nolan.gonzalez@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Would buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Bella Grant",
+          "reviewerEmail": "bella.grant@x.dummyjson.com"
+        },
+        {
+          "rating": 5,
+          "comment": "Awesome product!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Aria Flores",
+          "reviewerEmail": "aria.flores@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "No return policy",
+      "minimumOrderQuantity": 25,
+      "meta": {
+        "createdAt": "2026-04-01T05:44:29.516Z",
+        "updatedAt": "2026-07-04T11:56:17.202Z",
+        "barcode": "6936112580956",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/juice/thumbnail.webp"
+    },
+    {
+      "id": "30",
+      "title": "Kiwi",
+      "description": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes.",
+      "category": "groceries",
+      "price": 2.49,
+      "discountPercentage": 15.22,
+      "rating": 4.93,
+      "stock": 99,
+      "tags": [
+        "fruits"
+      ],
+      "sku": "GRO-BRD-KIW-030",
+      "weight": 5,
+      "dimensions": {
+        "width": 19.4,
+        "height": 18.67,
+        "depth": 17.13
+      },
+      "warrantyInformation": "6 months warranty",
+      "shippingInformation": "Ships overnight",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Highly recommended!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Emily Brown",
+          "reviewerEmail": "emily.brown@x.dummyjson.com"
+        },
+        {
+          "rating": 2,
+          "comment": "Would not buy again!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Jackson Morales",
+          "reviewerEmail": "jackson.morales@x.dummyjson.com"
+        },
+        {
+          "rating": 4,
+          "comment": "Fast shipping!",
+          "date": "2025-04-30T09:41:02.053Z",
+          "reviewerName": "Nora Russell",
+          "reviewerEmail": "nora.russell@x.dummyjson.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 30,
+      "meta": {
+        "createdAt": "2025-08-27T05:46:53.584Z",
+        "updatedAt": "2026-07-21T17:09:19.864Z",
+        "barcode": "2530169917252",
+        "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
+      },
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp"
+      ],
+      "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp"
+    },
+    {
+      "id": "KoWTCYs6SRk",
+      "title": "iphone18pro",
+      "price": 1299,
+      "images": "data:image/webp;base64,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"
+    },
+    {
+      "id": "zVD2wiEsbM8",
+      "title": "ps5 pro",
+      "price": 1923,
+      "images": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSD175drSZ2VcFzQUGBh3mD0CK2cXs7rPqRXMb8uHu3g&s=10"
+    },
+    {
+      "id": "5ymsyFxjzKQ",
+      "title": "Macbook Pro",
+      "price": 13456,
+      "images": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjWpeIK480pcr3-Dz8-jyjqMgT2Erh764ik3K0R-AKfg&s=10"
+    },
+    {
+      "id": "_icP7s1bdAg",
+      "title": "ps5 pro",
+      "price": 12346,
+      "images": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPobM7WjIo10yA6uOxL1wRV0jyRMS6SuW8Mk2IUqPQQ&s"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Công ty TechWorld",
+      "email": "contact@techworld.vn",
+      "password": "Tech234567",
+      "Địa chỉ": "Thành phố Hồ Chí Minh"
+    },
+    {
+      "id": "2",
+      "name": "Thiết bị Sao Mai",
+      "email": "hello@saomai.vn",
+      "password": "SaoMai2347467",
+      "Địa chỉ": "Hà Nội"
+    },
+    {
+      "id": "3",
+      "name": "Phụ kiện Minh Phát",
+      "email": "sales@minhphat.vn",
+      "password": "Minh Phát124467",
+      "Địa chỉ": "Đà Nẵng"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

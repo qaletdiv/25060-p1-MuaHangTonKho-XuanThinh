@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý sản phẩm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <p id="message"></p>
+  <header class="navbar">
+    <div class="navbar-brand">
+      <h2>Quản lý sản phẩm</h2>
+    </div>
+    <nav class="navbar-menu">
+      <a href="#" class="active">Sản phẩm</a>
+      <a href="admin.html">Nhà cung cấp</a>
+      <a href="auth.html">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <h1>Quản lý sản phẩm</h1>
+  <button class="add-button" id="addProducts">Thêm sản phẩm</button>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Hình ảnh</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody id="product">
+      <!-- Product Appearence -->
+    </tbody>
+  </table>
+
+  <div class="modal" id="productModal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Thêm sản phẩm</h2>
+        <button type="button" class="close-button" id="closeModal" aria-label="Đóng">
+          &times;
+        </button>
+      </div>
+
+      <form id="productForm">
+        <div class="form-group">
+          <label for="title">Tên sản phẩm</label>
+          <input type="text" id="item-title" placeholder="Nhập tên sản phẩm" required>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Giá</label>
+          <input type="number" id="item-price" placeholder="Nhập giá sản phẩm" min="0" step="any" inputmode="decimal"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Đường dẫn hình ảnh</label>
+          <input type="url" id="item-image" placeholder="https://example.com/image.jpg" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="save-button" id="save-btn">Lưu</button>
+          <button type="button" class="cancel-button" id="cancel-btn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>
