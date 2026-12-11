@@ -27,8 +27,13 @@
   </header>
   <main>
     <div class="container-page">
-      <a href="#products" data-page-link="products">Sản phẩm</a>
-      <a href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
+
+      <a class="navlink-product" href="#products" data-page-link="products">Sản phẩm</a>
+
+
+      <a class="navlink-admin" href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
+
+
     </div>
     <section id="products" class="page-content" aria-labelledby="products-title">
 
@@ -109,6 +114,62 @@
           <button type="button" class="cancel-button" id="cancel-btn">Hủy</button>
         </div>
       </form>
+    </div>
+  </div>
+  <div class="modal" id="adminModal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Thêm nhà cung cấp</h2>
+        <button type="button" class="close-button" id="adminCloseModal" aria-label="Đóng">
+          &times;
+        </button>
+      </div>
+
+      <form id="adminForm">
+        <div class="form-group">
+          <label for="name">Tên nhà cung cấp</label>
+          <input type="text" id="admin-name" placeholder="Nhập tên nhà cung cấp" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="test@gmail.com" step="any" inputmode="email" required>
+        </div>
+
+
+
+
+        <div class="form-group">
+          <label for="address">Địa chỉ</label>
+          <input type="text" id="address" placeholder="25/3 Nguyễn Văn Trổi Thành Phố HCM" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="save-button" id="save-btn">Lưu</button>
+          <button type="button" class="cancel-button" id="admin-cancel-btn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="deleteConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle"
+    aria-describedby="deleteConfirmMessage">
+    <div class="modal-content delete-confirmation-content">
+      <h2 id="deleteConfirmTitle">Xác nhận xóa</h2>
+      <p id="deleteConfirmMessage">Bạn có chắc chắn muốn xóa sản phẩm này không?</p>
+      <div class="modal-actions">
+        <button type="button" class="delete-button" id="confirmDelete">Có</button>
+        <button type="button" class="cancel-button" id="cancelDelete">Không</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="adminDeleteConfirmModal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="adminDeleteConfirmTitle" aria-describedby="adminDeleteConfirmMessage">
+    <div class="modal-content delete-confirmation-content">
+      <h2 id="adminDeleteConfirmTitle">Xác nhận xóa</h2>
+      <p id="adminDeleteConfirmMessage">Bạn có chắc chắn muốn xóa nhà cung cấp này không?</p>
+      <div class="modal-actions">
+        <button type="button" class="delete-button" id="confirmAdminDelete">Có</button>
+        <button type="button" class="cancel-button" id="cancelAdminDelete">Không</button>
+      </div>
     </div>
   </div>
   <script src="main.js"></script>
