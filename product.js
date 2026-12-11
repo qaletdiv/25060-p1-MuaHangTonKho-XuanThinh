@@ -1,8 +1,12 @@
 // Form of input item
 const productModal = document.getElementById("productModal");
+const deleteConfirmModal = document.getElementById("deleteConfirmModal");
+const confirmDeleteButton = document.getElementById("confirmDelete");
+const cancelDeleteButton = document.getElementById("cancelDelete");
 const formTitle = document.getElementById("modalTitle");
 const formModal = document.getElementById("productForm");
 const cancelBtn = document.getElementById("cancel-btn");
+const productSaveButton = formModal.querySelector('button[type="submit"]');
 
 // Close form
 const closeForm = document.getElementById("closeModal");
@@ -16,6 +20,19 @@ let editingProductId = null;
 const inputTitle = document.getElementById("item-title");
 const inputPrice = document.getElementById("item-price");
 const inputImage = document.getElementById("item-image");
+let originalProductValues = null;
+
+function updateProductSaveState() {
+  if (editingProductId === null || originalProductValues === null) {
+    productSaveButton.disabled = false;
+    return;
+  }
+
+  productSaveButton.disabled =
+    inputTitle.value.trim() === originalProductValues.title &&
+    inputPrice.value === originalProductValues.price &&
+    inputImage.value.trim() === originalProductValues.image;
+}
 
 // Message status
 const message = document.getElementById("message");
@@ -35,8 +52,8 @@ async function fetchData() {
               <td>${item.price}</td>
               <td><img src="${item.images}" alt="${item.title}" width="100"></td>
               <td>
-                            <button class="edit-button" onclick="editProduct('${item.id}')">Edit</button>
-                            <button class="delete-button" onclick="deleteProduct('${item.id}')">Delete</button>
+                            <button type="button" class="edit-button" onclick="editProduct('${item.id}')">Edit</button>
+                            <button type="button" class="delete-button" onclick="deleteProduct('${item.id}')">Delete</button>
                         </td>
                     </tr>`;
       })
@@ -117,6 +134,13 @@ async function editProduct(itemId) {
       ? product.images[0]
       : product.images;
 
+    originalProductValues = {
+      title: inputTitle.value.trim(),
+      price: inputPrice.value,
+      image: inputImage.value.trim(),
+    };
+    updateProductSaveState();
+
     // 5. Show the modal
     productModal.hidden = false;
     return product;
@@ -149,7 +173,21 @@ async function updateProduct() {
 }
 
 // Delete Product
-async function deleteProduct(itemId) {
+let productIdToDelete = null;
+
+function deleteProduct(itemId) {
+  productIdToDelete = itemId;
+  deleteConfirmModal.hidden = false;
+  cancelDeleteButton.focus();
+}
+
+async function confirmProductDeletion() {
+  if (productIdToDelete === null) return;
+
+  const itemId = productIdToDelete;
+  productIdToDelete = null;
+  deleteConfirmModal.hidden = true;
+
   try {
     const response = await fetch(`http://localhost:3000/products/${itemId}`, {
       method: "DELETE",
@@ -166,12 +204,27 @@ async function deleteProduct(itemId) {
     showMessage("Xóa ko được làm ơn, làm lại", true);
   }
 }
+
+confirmDeleteButton.addEventListener("click", confirmProductDeletion);
+cancelDeleteButton.addEventListener("click", () => {
+  productIdToDelete = null;
+  deleteConfirmModal.hidden = true;
+});
+deleteConfirmModal.addEventListener("click", (event) => {
+  if (event.target === deleteConfirmModal) {
+    productIdToDelete = null;
+    deleteConfirmModal.hidden = true;
+  }
+});
+
 addProduct.addEventListener("click", () => {
   editingProductId = null;
+  originalProductValues = null;
 
   formTitle.textContent = "Thêm sản phẩm";
 
   formModal.reset();
+  updateProductSaveState();
 
   productModal.hidden = false;
 });
@@ -183,10 +236,12 @@ productModal.addEventListener("click", (event) => {
   }
 });
 
+formModal.addEventListener("input", updateProductSaveState);
 formModal.addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
     if (editingProductId !== null) {
+      event.preventDefault();
       await updateProduct();
       showMessage("Sản phẩm đã cập nhật thành công", false);
       message.style.display = "block";
@@ -205,6 +260,8 @@ formModal.addEventListener("submit", async (event) => {
     productModal.hidden = true;
     formModal.reset();
     editingProductId = null;
+    originalProductValues = null;
+    updateProductSaveState();
   } catch (err) {
     console.error(err);
   }
