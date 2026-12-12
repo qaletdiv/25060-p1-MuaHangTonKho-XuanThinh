@@ -33,6 +33,10 @@
 
       <a class="navlink-admin" href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
 
+      <a class="navlink-order" href="#order-page" data-page-link="order-page">
+        Đơn mua hàng
+      </a>
+
 
     </div>
     <section id="products" class="page-content" aria-labelledby="products-title">
@@ -80,6 +84,111 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section id="order-page" class="page-content" aria-labelledby="order-title" hidden>
+      <h1 id="order-title">Danh sách Đơn mua hàng</h1>
+
+      <form id="orderFilterForm" class="order-filter" role="search">
+        <div class="form-group">
+          <label for="order-code-filter">Mã đơn hàng</label>
+          <input type="search" id="order-code-filter" placeholder="Nhập mã đơn hàng">
+        </div>
+        <div class="form-group">
+          <label for="supplier-name-filter">Tên nhà cung cấp</label>
+          <input type="search" id="supplier-name-filter" placeholder="Nhập tên nhà cung cấp">
+        </div>
+        <div class="order-filter-actions">
+          <button type="submit" class="search-button">Tìm kiếm</button>
+          <button type="button" class="add-button" id="createOrder">Tạo mới</button>
+        </div>
+      </form>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã đơn hàng</th>
+              <th>Tên nhà cung cấp</th>
+              <th>Ngày mua hàng</th>
+              <th>Nhân viên phụ trách</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="order-list">
+            <!-- Purchase order rows are rendered here. -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="order-detail" class="page-content" aria-labelledby="order-detail-title" hidden>
+      <div class="order-detail-header">
+        <button type="button" class="back-button" id="backToOrders">Quay lại danh sách</button>
+        <h1 id="order-detail-title">Chi tiết Đơn mua hàng</h1>
+      </div>
+
+      <form id="orderDetailForm" class="order-detail-form">
+        <div class="form-group">
+          <label for="order-code">Mã đơn hàng</label>
+          <input type="text" id="order-code" required>
+        </div>
+        <div class="form-group">
+          <label for="order-supplier">Tên nhà cung cấp</label>
+          <input type="text" id="order-supplier" required>
+        </div>
+        <div class="form-group">
+          <label for="order-date">Ngày mua hàng</label>
+          <input type="date" id="order-date" required>
+        </div>
+        <div class="form-group">
+          <label for="order-employee">Nhân viên phụ trách</label>
+          <input type="text" id="order-employee" required>
+        </div>
+        <div class="form-group">
+          <label for="order-total">Tổng tiền</label>
+          <input type="text" id="order-total" readonly>
+        </div>
+        <div class="form-group">
+          <label for="order-status">Trạng thái</label>
+          <select id="order-status" required disabled>
+            <option value="Bản nháp">Bản nháp</option>
+            <option value="Đã xác nhận">Đã xác nhận</option>
+            <option value="Đã nhập kho">Đã nhập kho</option>
+          </select>
+        </div>
+
+        <div class="order-items-section">
+          <div class="order-items-header">
+            <h2>Sản phẩm trong đơn</h2>
+            <button type="button" class="add-button" id="addOrderItem">Thêm sản phẩm</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Số lượng</th>
+                  <th>Đơn giá</th>
+                  <th>Thành tiền</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="order-items">
+                <!-- Purchase order items are rendered here. -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="order-detail-actions">
+          <button type="submit" class="save-button" id="saveOrder">Lưu lại</button>
+          <button type="button" class="confirm-button" id="confirmOrder">Xác nhận đơn hàng</button>
+          <button type="button" class="receive-button" id="receiveOrder">Xác nhận nhập kho</button>
+          <button type="button" class="cancel-button" id="cancelOrder">Hủy</button>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -175,6 +284,7 @@
   <script src="main.js"></script>
   <script src="product.js"></script>
   <script src="admin.js"></script>
+  <script src="order.js"></script>
 </body>
 
 </html>
