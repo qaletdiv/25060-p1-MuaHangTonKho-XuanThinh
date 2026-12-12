@@ -54,7 +54,8 @@ body {
 
 .navlink-product,
 .navlink-admin,
-.navlink-order {
+.navlink-order,
+.navlink-inventory {
   padding: 10px 16px;
   background-color: #4caf50;
   color: white;
@@ -66,7 +67,8 @@ body {
 
 .navlink-product:hover,
 .navlink-admin:hover,
-.navlink-order:hover {
+.navlink-order:hover,
+.navlink-inventory:hover {
   background-color: #388e3c;
 }
 h1 {
@@ -145,6 +147,54 @@ table tr:hover {
 
 .order-filter .form-group {
   margin-bottom: 0;
+}
+
+.inventory-search {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.inventory-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.inventory-search-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.inventory-search-controls input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.inventory-search-controls input:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.inventory-message {
+  min-height: 24px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.inventory-message.error {
+  color: #b91c1c;
+}
+
+.inventory-message.success {
+  color: #166534;
 }
 
 .order-filter-actions,
@@ -576,7 +626,8 @@ button:hover {
   }
 
   .order-filter,
-  .order-detail-form {
+  .order-detail-form,
+  .inventory-search-controls {
     grid-template-columns: 1fr;
   }
 

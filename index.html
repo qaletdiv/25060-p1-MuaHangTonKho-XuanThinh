@@ -37,6 +37,9 @@
         Đơn mua hàng
       </a>
 
+      <a class="navlink-inventory" href="#inventory-page" data-page-link="inventory-page">
+        Tra cứu tồn kho
+      </a>
 
     </div>
     <section id="products" class="page-content" aria-labelledby="products-title">
@@ -190,6 +193,40 @@
         </div>
       </form>
     </section>
+
+    <section id="inventory-page" class="page-content" aria-labelledby="inventory-title" hidden>
+      <h1 id="inventory-title">Tra cứu Tồn kho</h1>
+
+      <form id="inventorySearchForm" class="inventory-search" role="search">
+        <label for="inventory-search-input">Tìm sản phẩm</label>
+        <div class="inventory-search-controls">
+          <input type="search" id="inventory-search-input"
+            placeholder="Nhập Mã hoặc Tên sản phẩm" required>
+          <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+      </form>
+
+      <p id="inventory-message" class="inventory-message" role="status" aria-live="polite"></p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Tên sản phẩm</th>
+              <th>Số lượng tồn kho</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-results">
+            <tr>
+              <td colspan="3" class="empty-table-message">
+                Nhập mã hoặc tên sản phẩm để bắt đầu tra cứu.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <div class="modal" id="productModal" hidden>
@@ -285,6 +322,7 @@
   <script src="product.js"></script>
   <script src="admin.js"></script>
   <script src="order.js"></script>
+  <script src="inventory.js"></script>
 </body>
 
 </html>
