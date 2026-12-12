@@ -1193,7 +1193,7 @@
     {
       "name": "Công ty TechWorld",
       "email": "contact@techworld.vn",
-      "address": "Thành phố Hồ Chí Minh City",
+      "address": "Thành phố Hồ Chí Minh",
       "id": "1"
     },
     {
@@ -1209,16 +1209,36 @@
       "address": "Đà Nẵng"
     },
     {
-      "name": "Shoope",
-      "email": "shoope@gmail.com",
-      "address": "15/3 Quận 1 Thành Phố HCM",
-      "id": "6-FHkWR-_PI"
-    },
-    {
       "name": "Amazon",
       "email": "amazon@gmail.com",
       "address": "CA SanFrasico Bay Area",
       "id": "MDvTZdBaYEQ"
+    }
+  ],
+  "orders": [
+    {
+      "id": "PO-2026-0012",
+      "name": "Công ty TNHH Minh Phát",
+      "date": "28/11/2026",
+      "employee": "Huy Nguyễn",
+      "status": "Bản nháp",
+      "items": [
+        {
+          "productId": "4",
+          "productName": "Red Lipstick",
+          "quantity": 246934,
+          "unitPrice": 11.99
+        }
+      ],
+      "total": 2960738.66
+    },
+    {
+      "id": "eNf3bunq0nA",
+      "name": "PS5 Pro",
+      "date": "12/12/2026",
+      "employee": "Timmy Pham",
+      "total": 300000,
+      "status": "Đã xác nhận"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

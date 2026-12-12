@@ -1,0 +1,644 @@
+const orderApiUrl = "http://localhost:3000/orders";
+const productApiUrl = "http://localhost:3000/products";
+const orderList = document.getElementById("order-list");
+const orderFilterForm = document.getElementById("orderFilterForm");
+const orderCodeFilter = document.getElementById("order-code-filter");
+const supplierNameFilter = document.getElementById("supplier-name-filter");
+const orderDetailForm = document.getElementById("orderDetailForm");
+const orderDetailTitle = document.getElementById("order-detail-title");
+const orderItemsContainer = document.getElementById("order-items");
+
+let orders = [];
+let products = [];
+let orderDetailMode = "edit";
+let selectedOrderId = null;
+
+function showOrderMessage(text, isError = false) {
+  const message = document.getElementById("message");
+  if (!message) return;
+
+  message.textContent = text;
+  message.classList.toggle("error", isError);
+  message.classList.toggle("success", !isError);
+  message.style.display = "block";
+
+  window.setTimeout(() => {
+    message.style.display = "none";
+  }, 2500);
+}
+
+function formatOrderDate(dateValue) {
+  if (!dateValue) return "";
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)) return dateValue;
+
+  const date = new Date(`${dateValue}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return dateValue;
+  return new Intl.DateTimeFormat("vi-VN").format(date);
+}
+
+function formatOrderTotal(total) {
+  const numericTotal = Number(total);
+  if (!Number.isFinite(numericTotal)) return String(total || "");
+  return `${new Intl.NumberFormat("vi-VN", {
+    maximumFractionDigits: 2,
+  }).format(numericTotal)} ₫`;
+}
+
+function createOrderRow(order) {
+  const row = document.createElement("tr");
+  row.tabIndex = 0;
+  row.dataset.orderId = order.id;
+  row.setAttribute("aria-label", `Xem chi tiết đơn hàng ${order.id}`);
+
+  const values = [
+    order.id,
+    order.name,
+    formatOrderDate(order.date),
+    order.employee || "Chưa phân công",
+    formatOrderTotal(order.total),
+    order.status,
+  ];
+
+  values.forEach((value) => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
+
+  const statusCell = row.lastElementChild;
+  const statusBadge = document.createElement("span");
+  statusBadge.className = `status-badge status-${String(order.status)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, "-")}`;
+  statusBadge.textContent = order.status;
+  statusCell.textContent = "";
+  statusCell.appendChild(statusBadge);
+
+  const openDetail = () => {
+    selectedOrderId = order.id;
+    orderDetailMode = "edit";
+    window.location.hash = "order-detail";
+  };
+
+  row.addEventListener("click", openDetail);
+  row.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openDetail();
+    }
+  });
+
+  return row;
+}
+
+function renderOrderList(data = orders) {
+  orderList.replaceChildren();
+
+  if (!data.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 6;
+    cell.className = "empty-table-message";
+    cell.textContent = "Không tìm thấy đơn mua hàng phù hợp.";
+    row.appendChild(cell);
+    orderList.appendChild(row);
+    return;
+  }
+
+  data.forEach((order) => orderList.appendChild(createOrderRow(order)));
+}
+
+async function fetchOrders() {
+  try {
+    const response = await fetch(orderApiUrl);
+    if (!response.ok) {
+      throw new Error(`Không thể tải đơn mua hàng (${response.status})`);
+    }
+
+    orders = await response.json();
+    renderOrderList();
+  } catch (error) {
+    console.error("Lỗi tải đơn mua hàng:", error);
+    showOrderMessage("Không thể tải danh sách đơn mua hàng.", true);
+  }
+}
+
+async function fetchProducts() {
+  try {
+    const response = await fetch(productApiUrl);
+    if (!response.ok) {
+      throw new Error(`Không thể tải sản phẩm (${response.status})`);
+    }
+
+    products = await response.json();
+  } catch (error) {
+    console.error("Lỗi tải sản phẩm:", error);
+    showOrderMessage("Không thể tải danh sách sản phẩm.", true);
+  }
+}
+
+function applyOrderFilters(event) {
+  event.preventDefault();
+  const codeKeyword = orderCodeFilter.value.trim().toLowerCase();
+  const supplierKeyword = supplierNameFilter.value.trim().toLowerCase();
+
+  const filteredOrders = orders.filter((order) => {
+    const matchesCode = String(order.id)
+      .toLowerCase()
+      .includes(codeKeyword);
+    const matchesSupplier = String(order.name || "")
+      .toLowerCase()
+      .includes(supplierKeyword);
+    return matchesCode && matchesSupplier;
+  });
+
+  renderOrderList(filteredOrders);
+}
+
+function dateForInput(dateValue) {
+  if (!dateValue) return "";
+  const parts = dateValue.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return parts ? `${parts[3]}-${parts[2]}-${parts[1]}` : dateValue;
+}
+
+function dateForStorage(dateValue) {
+  const parts = dateValue.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return parts ? `${parts[3]}/${parts[2]}/${parts[1]}` : dateValue;
+}
+
+function updateOrderTotal() {
+  const total = Array.from(orderItemsContainer.querySelectorAll("tr")).reduce(
+    (sum, row) => {
+      const quantity = Number(
+        row.querySelector(".order-item-quantity").value
+      );
+      const unitPrice = Number(row.querySelector(".order-item-price").value);
+      if (!Number.isFinite(quantity) || !Number.isFinite(unitPrice)) {
+        return sum;
+      }
+      return sum + quantity * unitPrice;
+    },
+    0
+  );
+
+  document.getElementById("order-total").value = formatOrderTotal(total);
+  return total;
+}
+
+function updateOrderItemRow(row) {
+  const quantityInput = row.querySelector(".order-item-quantity");
+  const priceInput = row.querySelector(".order-item-price");
+  const lineTotal = row.querySelector(".order-item-line-total");
+  const quantity = Number(quantityInput.value);
+  const unitPrice = Number(priceInput.value);
+
+  lineTotal.textContent =
+    Number.isFinite(quantity) && Number.isFinite(unitPrice)
+      ? formatOrderTotal(quantity * unitPrice)
+      : "0 ₫";
+
+  updateOrderTotal();
+}
+
+function createOrderItemRow(item = {}) {
+  const row = document.createElement("tr");
+  row.className = "order-item-row";
+
+  const productCell = document.createElement("td");
+  const productSelect = document.createElement("select");
+  productSelect.className = "order-item-control order-item-product";
+  productSelect.required = true;
+  productSelect.setAttribute("aria-label", "Sản phẩm");
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Chọn sản phẩm";
+  productSelect.appendChild(placeholder);
+
+  products.forEach((product) => {
+    const option = document.createElement("option");
+    option.value = String(product.id);
+    option.textContent = product.title;
+    productSelect.appendChild(option);
+  });
+
+  const selectedProductId = String(item.productId || item.id || "");
+  if (
+    selectedProductId &&
+    !products.some((product) => String(product.id) === selectedProductId)
+  ) {
+    const option = document.createElement("option");
+    option.value = selectedProductId;
+    option.textContent = item.productName || item.name || selectedProductId;
+    productSelect.appendChild(option);
+  }
+  productSelect.value = selectedProductId;
+  productCell.appendChild(productSelect);
+
+  const quantityCell = document.createElement("td");
+  const quantityInput = document.createElement("input");
+  quantityInput.type = "number";
+  quantityInput.className = "order-item-control order-item-quantity";
+  quantityInput.min = "1";
+  quantityInput.step = "1";
+  quantityInput.required = true;
+  quantityInput.value = item.quantity || "";
+  quantityInput.setAttribute("aria-label", "Số lượng");
+  quantityCell.appendChild(quantityInput);
+
+  const priceCell = document.createElement("td");
+  const priceInput = document.createElement("input");
+  priceInput.type = "number";
+  priceInput.className = "order-item-control order-item-price";
+  priceInput.min = "0";
+  priceInput.step = "0.01";
+  priceInput.required = true;
+  priceInput.value =
+    item.unitPrice !== undefined
+      ? item.unitPrice
+      : products.find(
+          (product) => String(product.id) === selectedProductId
+        )?.price || "";
+  priceInput.setAttribute("aria-label", "Đơn giá");
+  priceCell.appendChild(priceInput);
+
+  const lineTotalCell = document.createElement("td");
+  const lineTotal = document.createElement("span");
+  lineTotal.className = "order-item-line-total";
+  lineTotalCell.appendChild(lineTotal);
+
+  const actionCell = document.createElement("td");
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.className =
+    "order-item-control delete-button order-item-remove";
+  removeButton.textContent = "Xóa";
+  actionCell.appendChild(removeButton);
+
+  row.append(
+    productCell,
+    quantityCell,
+    priceCell,
+    lineTotalCell,
+    actionCell
+  );
+
+  productSelect.addEventListener("change", () => {
+    const selectedProduct = products.find(
+      (product) => String(product.id) === productSelect.value
+    );
+    if (selectedProduct) {
+      priceInput.value = selectedProduct.price;
+    }
+    updateOrderItemRow(row);
+  });
+  quantityInput.addEventListener("input", () => updateOrderItemRow(row));
+  priceInput.addEventListener("input", () => updateOrderItemRow(row));
+  removeButton.addEventListener("click", () => {
+    row.remove();
+    updateOrderTotal();
+  });
+
+  orderItemsContainer.appendChild(row);
+  updateOrderItemRow(row);
+  return row;
+}
+
+function renderOrderItems(items = []) {
+  orderItemsContainer.replaceChildren();
+  items.forEach((item) => createOrderItemRow(item));
+  updateOrderTotal();
+}
+
+function updateDetailActions() {
+  const status = document.getElementById("order-status").value;
+  const isDraft = status === "Bản nháp";
+  const isConfirmed = status === "Đã xác nhận";
+  const isCreate = orderDetailMode === "create";
+
+  document.getElementById("saveOrder").hidden = !isDraft;
+  document.getElementById("confirmOrder").hidden =
+    !isDraft || isCreate;
+  document.getElementById("receiveOrder").hidden = !isConfirmed;
+  document.getElementById("cancelOrder").hidden = !isDraft;
+}
+
+function setOrderDetailReadOnly(isReadOnly) {
+  const fields = orderDetailForm.querySelectorAll("input, select");
+  fields.forEach((field) => {
+    field.disabled =
+      isReadOnly || field.id === "order-status";
+  });
+
+  orderItemsContainer
+    .querySelectorAll(".order-item-control")
+    .forEach((control) => {
+      control.disabled = isReadOnly;
+    });
+  document.getElementById("addOrderItem").disabled = isReadOnly;
+  updateDetailActions();
+}
+
+function openCreateOrder() {
+  orderDetailMode = "create";
+  selectedOrderId = null;
+  orderDetailTitle.textContent = "Tạo Đơn mua hàng";
+  orderDetailForm.reset();
+  document.getElementById("order-status").value = "Bản nháp";
+  document.getElementById("order-total").value = "0 ₫";
+  renderOrderItems();
+  setOrderDetailReadOnly(false);
+  window.location.hash = "order-detail";
+}
+
+function openOrderDetail(orderId) {
+  const order = orders.find((item) => item.id === orderId);
+  if (!order) {
+    showOrderMessage("Không tìm thấy đơn mua hàng.", true);
+    window.location.hash = "order-page";
+    return;
+  }
+
+  orderDetailMode = "edit";
+  orderDetailTitle.textContent = `Chi tiết Đơn mua hàng ${order.id}`;
+  document.getElementById("order-code").value = order.id;
+  document.getElementById("order-supplier").value = order.name || "";
+  document.getElementById("order-date").value = dateForInput(order.date);
+  document.getElementById("order-employee").value =
+    order.employee || "";
+  document.getElementById("order-status").value =
+    order.status || "Bản nháp";
+  renderOrderItems(order.items || []);
+  setOrderDetailReadOnly(
+    (order.status || "Bản nháp") !== "Bản nháp"
+  );
+}
+
+function handleOrderRoute() {
+  if (window.location.hash !== "#order-detail") return;
+
+  if (orderDetailMode === "create") {
+    orderDetailTitle.textContent = "Tạo Đơn mua hàng";
+    return;
+  }
+
+  if (selectedOrderId) {
+    openOrderDetail(selectedOrderId);
+  }
+}
+
+function collectOrderData() {
+  const items = Array.from(
+    orderItemsContainer.querySelectorAll(".order-item-row")
+  ).map((row) => {
+    const productId = row.querySelector(".order-item-product").value;
+    const product = products.find(
+      (item) => String(item.id) === productId
+    );
+    return {
+      productId,
+      productName: product?.title || "",
+      quantity: Number(row.querySelector(".order-item-quantity").value),
+      unitPrice: Number(row.querySelector(".order-item-price").value),
+    };
+  });
+
+  return {
+    id: document.getElementById("order-code").value.trim(),
+    name: document.getElementById("order-supplier").value.trim(),
+    date: dateForStorage(document.getElementById("order-date").value),
+    employee: document.getElementById("order-employee").value.trim(),
+    status: "Bản nháp",
+    items,
+    total: items.reduce(
+      (sum, item) => sum + item.quantity * item.unitPrice,
+      0
+    ),
+  };
+}
+
+function validateOrderData(orderData) {
+  if (!orderDetailForm.reportValidity()) {
+    showOrderMessage("Vui lòng điền đầy đủ các trường bắt buộc.", true);
+    return false;
+  }
+
+  if (!orderData.items.length) {
+    showOrderMessage("Vui lòng thêm ít nhất một sản phẩm.", true);
+    return false;
+  }
+
+  const invalidItem = orderData.items.some(
+    (item) =>
+      !item.productId ||
+      !Number.isFinite(item.quantity) ||
+      item.quantity <= 0 ||
+      !Number.isFinite(item.unitPrice) ||
+      item.unitPrice < 0
+  );
+
+  if (invalidItem) {
+    showOrderMessage(
+      "Số lượng phải lớn hơn 0 và đơn giá không được âm.",
+      true
+    );
+    return false;
+  }
+
+  return true;
+}
+
+async function persistDraftOrder() {
+  const orderData = collectOrderData();
+  if (!validateOrderData(orderData)) return null;
+
+  const isCreate = orderDetailMode === "create";
+  const endpoint = isCreate
+    ? orderApiUrl
+    : `${orderApiUrl}/${encodeURIComponent(selectedOrderId)}`;
+  const response = await fetch(endpoint, {
+    method: isCreate ? "POST" : "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(orderData),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Không thể lưu đơn hàng (${response.status})`);
+  }
+
+  const savedOrder = await response.json();
+  if (isCreate) {
+    orders.push(savedOrder);
+  } else {
+    orders = orders.filter((order) => order.id !== selectedOrderId);
+    orders.push(savedOrder);
+  }
+
+  selectedOrderId = savedOrder.id;
+  orderDetailMode = "edit";
+  renderOrderList();
+  openOrderDetail(savedOrder.id);
+  return savedOrder;
+}
+
+async function saveDraftOrder(event) {
+  event.preventDefault();
+
+  try {
+    const savedOrder = await persistDraftOrder();
+    if (!savedOrder) return;
+    showOrderMessage("Lưu đơn mua hàng thành công.");
+  } catch (error) {
+    console.error("Lỗi lưu đơn mua hàng:", error);
+    showOrderMessage("Không thể lưu đơn mua hàng.", true);
+  }
+}
+
+async function confirmOrder() {
+  if (
+    orderDetailMode === "create" ||
+    document.getElementById("order-status").value !== "Bản nháp"
+  ) {
+    return;
+  }
+
+  try {
+    const savedOrder = await persistDraftOrder();
+    if (!savedOrder) return;
+
+    const response = await fetch(
+      `${orderApiUrl}/${encodeURIComponent(savedOrder.id)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Đã xác nhận" }),
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Không thể xác nhận đơn hàng (${response.status})`);
+    }
+
+    const confirmedOrder = await response.json();
+    orders = orders.map((order) =>
+      order.id === confirmedOrder.id ? confirmedOrder : order
+    );
+    selectedOrderId = confirmedOrder.id;
+    renderOrderList();
+    openOrderDetail(confirmedOrder.id);
+    showOrderMessage("Xác nhận đơn hàng thành công.");
+  } catch (error) {
+    console.error("Lỗi xác nhận đơn hàng:", error);
+    showOrderMessage("Không thể xác nhận đơn hàng.", true);
+  }
+}
+
+async function receiveOrder() {
+  const order = orders.find((item) => item.id === selectedOrderId);
+  if (!order || order.status !== "Đã xác nhận") return;
+
+  if (!order.items || !order.items.length) {
+    showOrderMessage("Đơn hàng không có sản phẩm để nhập kho.", true);
+    return;
+  }
+
+  const updatedProducts = [];
+
+  try {
+    for (const item of order.items) {
+      const productResponse = await fetch(
+        `${productApiUrl}/${encodeURIComponent(item.productId)}`
+      );
+      if (!productResponse.ok) {
+        throw new Error(
+          `Không thể tải sản phẩm ${item.productId} (${productResponse.status})`
+        );
+      }
+
+      const product = await productResponse.json();
+      const oldStock = Number(product.stock);
+      const quantity = Number(item.quantity);
+      if (!Number.isFinite(oldStock) || !Number.isFinite(quantity)) {
+        throw new Error(`Dữ liệu tồn kho của ${item.productId} không hợp lệ`);
+      }
+
+      const stockResponse = await fetch(
+        `${productApiUrl}/${encodeURIComponent(item.productId)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stock: oldStock + quantity }),
+        }
+      );
+      if (!stockResponse.ok) {
+        throw new Error(
+          `Không thể cập nhật tồn kho ${item.productId} (${stockResponse.status})`
+        );
+      }
+
+      updatedProducts.push({ id: item.productId, oldStock });
+    }
+
+    const orderResponse = await fetch(
+      `${orderApiUrl}/${encodeURIComponent(order.id)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Đã nhập kho" }),
+      }
+    );
+    if (!orderResponse.ok) {
+      throw new Error(
+        `Không thể cập nhật trạng thái đơn hàng (${orderResponse.status})`
+      );
+    }
+
+    const receivedOrder = await orderResponse.json();
+    orders = orders.map((item) =>
+      item.id === receivedOrder.id ? receivedOrder : item
+    );
+    renderOrderList();
+    openOrderDetail(receivedOrder.id);
+    showOrderMessage("Xác nhận nhập kho thành công.");
+  } catch (error) {
+    console.error("Lỗi xác nhận nhập kho:", error);
+
+    for (const item of updatedProducts.reverse()) {
+      try {
+        await fetch(`${productApiUrl}/${encodeURIComponent(item.id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stock: item.oldStock }),
+        });
+      } catch (rollbackError) {
+        console.error("Lỗi hoàn tác tồn kho:", rollbackError);
+      }
+    }
+
+    showOrderMessage("Không thể xác nhận nhập kho.", true);
+  }
+}
+
+document.getElementById("createOrder").addEventListener("click", openCreateOrder);
+document
+  .getElementById("addOrderItem")
+  .addEventListener("click", () => createOrderItemRow());
+orderFilterForm.addEventListener("submit", applyOrderFilters);
+orderDetailForm.addEventListener("submit", saveDraftOrder);
+document
+  .getElementById("confirmOrder")
+  .addEventListener("click", confirmOrder);
+document
+  .getElementById("receiveOrder")
+  .addEventListener("click", receiveOrder);
+document.getElementById("backToOrders").addEventListener("click", () => {
+  window.location.hash = "order-page";
+});
+document.getElementById("cancelOrder").addEventListener("click", () => {
+  window.location.hash = "order-page";
+});
+window.addEventListener("hashchange", handleOrderRoute);
+
+Promise.all([fetchOrders(), fetchProducts()]);
+handleOrderRoute();
