@@ -12,11 +12,14 @@
 <body>
 
 
+
   <main class="auth-container">
+
     <section class="auth-card" aria-labelledby="login-title">
       <h1 id="login-title">Đăng nhập</h1>
       <p class="auth-description">Đăng nhập vào tài khoản quản lý của bạn.</p>
-      <p id="authError" class="auth-error" role="alert" hidden></p>
+
+
 
       <form class="auth-form" id="authForm">
         <div class="form-group">
@@ -33,6 +36,7 @@
 
 
     </section>
+    <p id="message" role="status" class="success" aria-live="polite"></p>
   </main>
   <script src="auth.js"></script>
 </body>
