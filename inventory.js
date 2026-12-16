@@ -33,9 +33,9 @@ function renderInventoryResults(products) {
   products.forEach((product) => {
     const row = document.createElement("tr");
     const values = [
-      String(product.id ?? ""),
+      Number(product.id),
       String(product.title ?? ""),
-      String(product.stock ?? "Không có dữ liệu"),
+      Number(product.stock ?? "Không có dữ liệu"),
     ];
 
     values.forEach((value) => {
@@ -69,9 +69,9 @@ async function searchInventory(event) {
 
     const products = await response.json();
     const matches = products.filter((product) => {
-      const productId = String(product.id ?? "").toLowerCase();
+      const productId = String(product.id);
       const productName = String(product.title ?? "").toLowerCase();
-      return productId.includes(keyword) || productName.includes(keyword);
+      return productId === keyword || productName.includes(keyword);
     });
 
     renderInventoryResults(matches);

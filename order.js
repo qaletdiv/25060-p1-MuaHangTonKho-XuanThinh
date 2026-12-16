@@ -1,5 +1,6 @@
 const orderApiUrl = "http://localhost:3000/orders";
-const productApiUrl = "http://localhost:3000/products";
+const productsApiUrl = "http://localhost:3000/products";
+const suppliersApiUrl = "http://localhost:3000/users";
 const orderList = document.getElementById("order-list");
 const orderFilterForm = document.getElementById("orderFilterForm");
 const orderCodeFilter = document.getElementById("order-code-filter");
@@ -10,8 +11,10 @@ const orderItemsContainer = document.getElementById("order-items");
 
 let orders = [];
 let products = [];
+let suppliers = [];
 let orderDetailMode = "edit";
 let selectedOrderId = null;
+let isReceivingOrder = false;
 
 function showOrderMessage(text, isError = false) {
   const message = document.getElementById("message");
@@ -127,7 +130,7 @@ async function fetchOrders() {
 
 async function fetchProducts() {
   try {
-    const response = await fetch(productApiUrl);
+    const response = await fetch(productsApiUrl);
     if (!response.ok) {
       throw new Error(`Không thể tải sản phẩm (${response.status})`);
     }
@@ -139,15 +142,52 @@ async function fetchProducts() {
   }
 }
 
+async function fetchSuppliers() {
+  const supplierStatus = document.getElementById("supplier-load-status");
+  try {
+    const response = await fetch(suppliersApiUrl);
+    if (!response.ok) {
+      throw new Error(`Không thể tải nhà cung cấp (${response.status})`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("Dữ liệu nhà cung cấp không đúng định dạng");
+    }
+
+    suppliers = data.filter(
+      (supplier) =>
+        supplier &&
+        supplier.id !== undefined &&
+        typeof supplier.name === "string" &&
+        supplier.name.trim(),
+    );
+    supplierStatus.hidden = suppliers.length > 0;
+    supplierStatus.textContent = suppliers.length
+      ? ""
+      : "Chưa có nhà cung cấp. Hãy thêm nhà cung cấp trước khi tạo đơn.";
+    supplierStatus.classList.toggle("error", suppliers.length === 0);
+    return suppliers.length > 0;
+  } catch (error) {
+    suppliers = [];
+    supplierStatus.hidden = false;
+    supplierStatus.textContent =
+      "Không tải được nhà cung cấp. Kiểm tra API http://localhost:3000/users.";
+    supplierStatus.classList.add("error");
+    console.error("Lỗi tải nhà cung cấp:", error);
+    showOrderMessage("Không thể tải danh sách nhà cung cấp.", true);
+    return false;
+  }
+}
+
 function applyOrderFilters(event) {
   event.preventDefault();
+
   const codeKeyword = orderCodeFilter.value.trim().toLowerCase();
   const supplierKeyword = supplierNameFilter.value.trim().toLowerCase();
 
   const filteredOrders = orders.filter((order) => {
-    const matchesCode = String(order.id)
-      .toLowerCase()
-      .includes(codeKeyword);
+    const matchesCode = String(order.id).toLowerCase().includes(codeKeyword);
     const matchesSupplier = String(order.name || "")
       .toLowerCase()
       .includes(supplierKeyword);
@@ -168,19 +208,67 @@ function dateForStorage(dateValue) {
   return parts ? `${parts[3]}/${parts[2]}/${parts[1]}` : dateValue;
 }
 
+function generateOrderId() {
+  const year = new Date().getFullYear();
+  const prefix = `PO-${year}-`;
+  const highestSequence = orders.reduce((highest, order) => {
+    const match = String(order.id).match(
+      new RegExp(`^PO-${year}-(\\d+)$`),
+    );
+    return match ? Math.max(highest, Number(match[1])) : highest;
+  }, 0);
+
+  return `${prefix}${String(highestSequence + 1).padStart(4, "0")}`;
+}
+
+function renderSupplierOptions(selectedSupplierId = "", supplierName = "") {
+  const supplierSelect = document.getElementById("order-supplier");
+  supplierSelect.replaceChildren();
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Chọn nhà cung cấp";
+  supplierSelect.appendChild(placeholder);
+
+  suppliers.forEach((supplier) => {
+    const option = document.createElement("option");
+    option.value = String(supplier.id);
+    option.textContent = supplier.name;
+    supplierSelect.appendChild(option);
+  });
+
+  let selectedValue = selectedSupplierId ? String(selectedSupplierId) : "";
+  if (!selectedValue && supplierName) {
+    const matchingSupplier = suppliers.find(
+      (supplier) => supplier.name === supplierName,
+    );
+    selectedValue = matchingSupplier ? String(matchingSupplier.id) : "";
+  }
+
+  if (
+    supplierName &&
+    !suppliers.some((supplier) => String(supplier.id) === selectedValue)
+  ) {
+    selectedValue = `legacy:${supplierName}`;
+    const option = document.createElement("option");
+    option.value = selectedValue;
+    option.textContent = supplierName;
+    supplierSelect.appendChild(option);
+  }
+  supplierSelect.value = selectedValue;
+}
+
 function updateOrderTotal() {
   const total = Array.from(orderItemsContainer.querySelectorAll("tr")).reduce(
     (sum, row) => {
-      const quantity = Number(
-        row.querySelector(".order-item-quantity").value
-      );
+      const quantity = Number(row.querySelector(".order-item-quantity").value);
       const unitPrice = Number(row.querySelector(".order-item-price").value);
       if (!Number.isFinite(quantity) || !Number.isFinite(unitPrice)) {
         return sum;
       }
       return sum + quantity * unitPrice;
     },
-    0
+    0,
   );
 
   document.getElementById("order-total").value = formatOrderTotal(total);
@@ -206,11 +294,11 @@ function createOrderItemRow(item = {}) {
   const row = document.createElement("tr");
   row.className = "order-item-row";
 
-  const productCell = document.createElement("td");
+  const productCodeCell = document.createElement("td");
   const productSelect = document.createElement("select");
   productSelect.className = "order-item-control order-item-product";
   productSelect.required = true;
-  productSelect.setAttribute("aria-label", "Sản phẩm");
+  productSelect.setAttribute("aria-label", "Mã sản phẩm");
 
   const placeholder = document.createElement("option");
   placeholder.value = "";
@@ -220,22 +308,39 @@ function createOrderItemRow(item = {}) {
   products.forEach((product) => {
     const option = document.createElement("option");
     option.value = String(product.id);
-    option.textContent = product.title;
+    option.textContent = product.sku || product.id;
     productSelect.appendChild(option);
   });
 
-  const selectedProductId = String(item.productId || item.id || "");
+  const matchingProduct = products.find(
+    (product) =>
+      String(product.id) === String(item.productId || item.id || "") ||
+      (item.productSku && product.sku === item.productSku),
+  );
+  const selectedProductId = String(
+    matchingProduct?.id || item.productId || item.id || "",
+  );
   if (
     selectedProductId &&
     !products.some((product) => String(product.id) === selectedProductId)
   ) {
     const option = document.createElement("option");
     option.value = selectedProductId;
-    option.textContent = item.productName || item.name || selectedProductId;
+    option.textContent = item.productSku || selectedProductId;
     productSelect.appendChild(option);
   }
   productSelect.value = selectedProductId;
-  productCell.appendChild(productSelect);
+  productCodeCell.appendChild(productSelect);
+
+  const productNameCell = document.createElement("td");
+  const productNameInput = document.createElement("input");
+  productNameInput.type = "text";
+  productNameInput.className = "order-item-control order-item-name";
+  productNameInput.readOnly = true;
+  productNameInput.value =
+    matchingProduct?.title || item.productName || item.name || "";
+  productNameInput.setAttribute("aria-label", "Tên sản phẩm");
+  productNameCell.appendChild(productNameInput);
 
   const quantityCell = document.createElement("td");
   const quantityInput = document.createElement("input");
@@ -258,9 +363,7 @@ function createOrderItemRow(item = {}) {
   priceInput.value =
     item.unitPrice !== undefined
       ? item.unitPrice
-      : products.find(
-          (product) => String(product.id) === selectedProductId
-        )?.price || "";
+      : (matchingProduct?.price ?? "");
   priceInput.setAttribute("aria-label", "Đơn giá");
   priceCell.appendChild(priceInput);
 
@@ -272,25 +375,28 @@ function createOrderItemRow(item = {}) {
   const actionCell = document.createElement("td");
   const removeButton = document.createElement("button");
   removeButton.type = "button";
-  removeButton.className =
-    "order-item-control delete-button order-item-remove";
+  removeButton.className = "order-item-control delete-button order-item-remove";
   removeButton.textContent = "Xóa";
   actionCell.appendChild(removeButton);
 
   row.append(
-    productCell,
+    productCodeCell,
+    productNameCell,
     quantityCell,
     priceCell,
     lineTotalCell,
-    actionCell
+    actionCell,
   );
 
   productSelect.addEventListener("change", () => {
     const selectedProduct = products.find(
-      (product) => String(product.id) === productSelect.value
+      (product) => String(product.id) === productSelect.value,
     );
     if (selectedProduct) {
-      priceInput.value = selectedProduct.price;
+      productNameInput.value = selectedProduct.title;
+      priceInput.value = selectedProduct.price ?? "";
+    } else {
+      productNameInput.value = "";
     }
     updateOrderItemRow(row);
   });
@@ -319,17 +425,14 @@ function updateDetailActions() {
   const isCreate = orderDetailMode === "create";
 
   document.getElementById("saveOrder").hidden = !isDraft;
-  document.getElementById("confirmOrder").hidden =
-    !isDraft || isCreate;
+  document.getElementById("confirmOrder").hidden = !isDraft || isCreate;
   document.getElementById("receiveOrder").hidden = !isConfirmed;
-  document.getElementById("cancelOrder").hidden = !isDraft;
 }
 
 function setOrderDetailReadOnly(isReadOnly) {
-  const fields = orderDetailForm.querySelectorAll("input, select");
+  const fields = orderDetailForm.querySelectorAll("input, select, textarea");
   fields.forEach((field) => {
-    field.disabled =
-      isReadOnly || field.id === "order-status";
+    field.disabled = isReadOnly || field.id === "order-status";
   });
 
   orderItemsContainer
@@ -341,11 +444,14 @@ function setOrderDetailReadOnly(isReadOnly) {
   updateDetailActions();
 }
 
-function openCreateOrder() {
+async function openCreateOrder() {
+  await fetchSuppliers();
   orderDetailMode = "create";
   selectedOrderId = null;
   orderDetailTitle.textContent = "Tạo Đơn mua hàng";
   orderDetailForm.reset();
+  document.getElementById("order-code").value = generateOrderId();
+  renderSupplierOptions();
   document.getElementById("order-status").value = "Bản nháp";
   document.getElementById("order-total").value = "0 ₫";
   renderOrderItems();
@@ -364,16 +470,13 @@ function openOrderDetail(orderId) {
   orderDetailMode = "edit";
   orderDetailTitle.textContent = `Chi tiết Đơn mua hàng ${order.id}`;
   document.getElementById("order-code").value = order.id;
-  document.getElementById("order-supplier").value = order.name || "";
+  renderSupplierOptions(order.supplierId || "", order.name || "");
   document.getElementById("order-date").value = dateForInput(order.date);
-  document.getElementById("order-employee").value =
-    order.employee || "";
-  document.getElementById("order-status").value =
-    order.status || "Bản nháp";
+  document.getElementById("order-employee").value = order.employee || "";
+  document.getElementById("order-notes").value = order.notes || "";
+  document.getElementById("order-status").value = order.status || "Bản nháp";
   renderOrderItems(order.items || []);
-  setOrderDetailReadOnly(
-    (order.status || "Bản nháp") !== "Bản nháp"
-  );
+  setOrderDetailReadOnly((order.status || "Bản nháp") !== "Bản nháp");
 }
 
 function handleOrderRoute() {
@@ -390,15 +493,26 @@ function handleOrderRoute() {
 }
 
 function collectOrderData() {
+  const supplierSelect = document.getElementById("order-supplier");
+  const supplierId = supplierSelect.value.startsWith("legacy:")
+    ? orders.find((order) => order.id === selectedOrderId)?.supplierId || ""
+    : supplierSelect.value;
+  const supplier = suppliers.find(
+    (item) => String(item.id) === supplierId,
+  );
+  const supplierName =
+    supplier?.name ||
+    (supplierSelect.value.startsWith("legacy:")
+      ? supplierSelect.value.slice("legacy:".length)
+      : "");
   const items = Array.from(
-    orderItemsContainer.querySelectorAll(".order-item-row")
+    orderItemsContainer.querySelectorAll(".order-item-row"),
   ).map((row) => {
     const productId = row.querySelector(".order-item-product").value;
-    const product = products.find(
-      (item) => String(item.id) === productId
-    );
+    const product = products.find((item) => String(item.id) === productId);
     return {
       productId,
+      productSku: product?.sku || "",
       productName: product?.title || "",
       quantity: Number(row.querySelector(".order-item-quantity").value),
       unitPrice: Number(row.querySelector(".order-item-price").value),
@@ -407,15 +521,14 @@ function collectOrderData() {
 
   return {
     id: document.getElementById("order-code").value.trim(),
-    name: document.getElementById("order-supplier").value.trim(),
+    supplierId,
+    name: supplierName,
     date: dateForStorage(document.getElementById("order-date").value),
     employee: document.getElementById("order-employee").value.trim(),
+    notes: document.getElementById("order-notes").value.trim(),
     status: "Bản nháp",
     items,
-    total: items.reduce(
-      (sum, item) => sum + item.quantity * item.unitPrice,
-      0
-    ),
+    total: items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0),
   };
 }
 
@@ -436,14 +549,11 @@ function validateOrderData(orderData) {
       !Number.isFinite(item.quantity) ||
       item.quantity <= 0 ||
       !Number.isFinite(item.unitPrice) ||
-      item.unitPrice < 0
+      item.unitPrice < 0,
   );
 
   if (invalidItem) {
-    showOrderMessage(
-      "Số lượng phải lớn hơn 0 và đơn giá không được âm.",
-      true
-    );
+    showOrderMessage("Số lượng phải lớn hơn 0 và đơn giá không được âm.", true);
     return false;
   }
 
@@ -459,7 +569,7 @@ async function persistDraftOrder() {
     ? orderApiUrl
     : `${orderApiUrl}/${encodeURIComponent(selectedOrderId)}`;
   const response = await fetch(endpoint, {
-    method: isCreate ? "POST" : "PUT",
+    method: isCreate ? "POST" : "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(orderData),
   });
@@ -514,7 +624,7 @@ async function confirmOrder() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "Đã xác nhận" }),
-      }
+      },
     );
     if (!response.ok) {
       throw new Error(`Không thể xác nhận đơn hàng (${response.status})`);
@@ -522,7 +632,7 @@ async function confirmOrder() {
 
     const confirmedOrder = await response.json();
     orders = orders.map((order) =>
-      order.id === confirmedOrder.id ? confirmedOrder : order
+      order.id === confirmedOrder.id ? confirmedOrder : order,
     );
     selectedOrderId = confirmedOrder.id;
     renderOrderList();
@@ -535,6 +645,8 @@ async function confirmOrder() {
 }
 
 async function receiveOrder() {
+  if (isReceivingOrder) return;
+
   const order = orders.find((item) => item.id === selectedOrderId);
   if (!order || order.status !== "Đã xác nhận") return;
 
@@ -543,37 +655,45 @@ async function receiveOrder() {
     return;
   }
 
+  isReceivingOrder = true;
+  document.getElementById("receiveOrder").disabled = true;
   const updatedProducts = [];
 
   try {
     for (const item of order.items) {
       const productResponse = await fetch(
-        `${productApiUrl}/${encodeURIComponent(item.productId)}`
+        `${productsApiUrl}/${encodeURIComponent(item.productId)}`,
       );
       if (!productResponse.ok) {
         throw new Error(
-          `Không thể tải sản phẩm ${item.productId} (${productResponse.status})`
+          `Không thể tải sản phẩm ${item.productId} (${productResponse.status})`,
         );
       }
 
       const product = await productResponse.json();
       const oldStock = Number(product.stock);
       const quantity = Number(item.quantity);
-      if (!Number.isFinite(oldStock) || !Number.isFinite(quantity)) {
+      if (
+        !Number.isSafeInteger(oldStock) ||
+        oldStock < 0 ||
+        !Number.isSafeInteger(quantity) ||
+        quantity <= 0 ||
+        !Number.isSafeInteger(oldStock + quantity)
+      ) {
         throw new Error(`Dữ liệu tồn kho của ${item.productId} không hợp lệ`);
       }
 
       const stockResponse = await fetch(
-        `${productApiUrl}/${encodeURIComponent(item.productId)}`,
+        `${productsApiUrl}/${encodeURIComponent(item.productId)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ stock: oldStock + quantity }),
-        }
+        },
       );
       if (!stockResponse.ok) {
         throw new Error(
-          `Không thể cập nhật tồn kho ${item.productId} (${stockResponse.status})`
+          `Không thể cập nhật tồn kho ${item.productId} (${stockResponse.status})`,
         );
       }
 
@@ -586,17 +706,17 @@ async function receiveOrder() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "Đã nhập kho" }),
-      }
+      },
     );
     if (!orderResponse.ok) {
       throw new Error(
-        `Không thể cập nhật trạng thái đơn hàng (${orderResponse.status})`
+        `Không thể cập nhật trạng thái đơn hàng (${orderResponse.status})`,
       );
     }
 
     const receivedOrder = await orderResponse.json();
     orders = orders.map((item) =>
-      item.id === receivedOrder.id ? receivedOrder : item
+      item.id === receivedOrder.id ? receivedOrder : item,
     );
     renderOrderList();
     openOrderDetail(receivedOrder.id);
@@ -606,39 +726,45 @@ async function receiveOrder() {
 
     for (const item of updatedProducts.reverse()) {
       try {
-        await fetch(`${productApiUrl}/${encodeURIComponent(item.id)}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ stock: item.oldStock }),
-        });
+        const response = await fetch(
+          `${productsApiUrl}/${encodeURIComponent(item.id)}`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ stock: item.oldStock }),
+          },
+        );
+        if (!response.ok) {
+          throw new Error(
+            `HTTP ${response.status} khi hoàn tác tồn kho ${item.id}`,
+          );
+        }
       } catch (rollbackError) {
         console.error("Lỗi hoàn tác tồn kho:", rollbackError);
       }
     }
 
     showOrderMessage("Không thể xác nhận nhập kho.", true);
+  } finally {
+    isReceivingOrder = false;
+    document.getElementById("receiveOrder").disabled = false;
   }
 }
 
-document.getElementById("createOrder").addEventListener("click", openCreateOrder);
+document
+  .getElementById("createOrder")
+  .addEventListener("click", openCreateOrder);
 document
   .getElementById("addOrderItem")
   .addEventListener("click", () => createOrderItemRow());
 orderFilterForm.addEventListener("submit", applyOrderFilters);
 orderDetailForm.addEventListener("submit", saveDraftOrder);
-document
-  .getElementById("confirmOrder")
-  .addEventListener("click", confirmOrder);
-document
-  .getElementById("receiveOrder")
-  .addEventListener("click", receiveOrder);
+document.getElementById("confirmOrder").addEventListener("click", confirmOrder);
+document.getElementById("receiveOrder").addEventListener("click", receiveOrder);
 document.getElementById("backToOrders").addEventListener("click", () => {
-  window.location.hash = "order-page";
-});
-document.getElementById("cancelOrder").addEventListener("click", () => {
   window.location.hash = "order-page";
 });
 window.addEventListener("hashchange", handleOrderRoute);
 
-Promise.all([fetchOrders(), fetchProducts()]);
+Promise.all([fetchOrders(), fetchProducts(), fetchSuppliers()]);
 handleOrderRoute();

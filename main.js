@@ -17,7 +17,7 @@ if (
 } else {
   const welcomeUser = document.getElementById("textUser");
   if (welcomeUser) {
-    welcomeUser.textContent = `Xin chào, ${currentUser.email}`;
+    welcomeUser.textContent = `Xin chào, ${currentUser.name}`;
   }
 }
 
@@ -35,7 +35,8 @@ const pageLinks = Array.from(document.querySelectorAll("[data-page-link]"));
 function showCurrentPage() {
   const requestedPage = window.location.hash.slice(1);
   const activePage =
-    pages.find((page) => page.id === requestedPage) || pages[0];
+    pages.find((page) => page.id === requestedPage) ||
+    pages.find((page) => page.id === "order-page");
 
   pages.forEach((page) => {
     page.hidden = page !== activePage;

@@ -28,34 +28,37 @@
   <main>
     <div class="container-page">
 
-      <a class="navlink-product" href="#products" data-page-link="products">Sản phẩm</a>
-
-
-      <a class="navlink-admin" href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
 
       <a class="navlink-order" href="#order-page" data-page-link="order-page">
         Đơn mua hàng
       </a>
 
+      <a class="navlink-product" href="#products" data-page-link="products">Sản phẩm</a>
+
+
+      <a class="navlink-admin" href="#admin-page" data-page-link="admin-page">Nhà cung cấp</a>
+
+
+
       <a class="navlink-inventory" href="#inventory-page" data-page-link="inventory-page">
-        Tra cứu tồn kho
+        Tồn kho
       </a>
 
     </div>
-    <section id="products" class="page-content" aria-labelledby="products-title">
+    <section id="products" class="page-content" aria-labelledby="products-title" hidden>
 
       <h1 id="products-title">Quản lý sản phẩm</h1>
       <button class="add-button" type="button" id="addProducts">Thêm sản phẩm</button>
-
-      <p id="message" role="status" aria-live="polite"></p>
 
       <div class="table-container">
         <table>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Tên</th>
+              <th>STT</th>
+              <th>Tên sản phẩm</th>
+              <th>Đơn vị tính</th>
               <th>Giá</th>
+              <th>Số lượng</th>
               <th>Hình ảnh</th>
               <th>Thao tác</th>
             </tr>
@@ -89,7 +92,7 @@
       </div>
     </section>
 
-    <section id="order-page" class="page-content" aria-labelledby="order-title" hidden>
+    <section id="order-page" class="page-content" aria-labelledby="order-title">
       <h1 id="order-title">Danh sách Đơn mua hàng</h1>
 
       <form id="orderFilterForm" class="order-filter" role="search">
@@ -128,26 +131,33 @@
 
     <section id="order-detail" class="page-content" aria-labelledby="order-detail-title" hidden>
       <div class="order-detail-header">
-        <button type="button" class="back-button" id="backToOrders">Quay lại danh sách</button>
+        <button type="button" class="back-button" id="backToOrders">Quay về danh sách</button>
         <h1 id="order-detail-title">Chi tiết Đơn mua hàng</h1>
       </div>
 
       <form id="orderDetailForm" class="order-detail-form">
         <div class="form-group">
           <label for="order-code">Mã đơn hàng</label>
-          <input type="text" id="order-code" required>
+          <input type="text" id="order-code" readonly required>
         </div>
         <div class="form-group">
-          <label for="order-supplier">Tên nhà cung cấp</label>
-          <input type="text" id="order-supplier" required>
+          <label for="order-supplier">Nhà cung cấp <span aria-hidden="true">*</span></label>
+          <select id="order-supplier" required>
+            <option value="">Chọn nhà cung cấp</option>
+          </select>
+          <p id="supplier-load-status" class="supplier-load-status" role="status" aria-live="polite" hidden></p>
         </div>
         <div class="form-group">
-          <label for="order-date">Ngày mua hàng</label>
+          <label for="order-date">Ngày mua hàng <span aria-hidden="true">*</span></label>
           <input type="date" id="order-date" required>
         </div>
         <div class="form-group">
-          <label for="order-employee">Nhân viên phụ trách</label>
-          <input type="text" id="order-employee" required>
+          <label for="order-employee">Nhân viên phụ trách <span aria-hidden="true">*</span></label>
+          <input type="text" id="order-employee" pattern=".*\S.*" required>
+        </div>
+        <div class="form-group order-notes-group">
+          <label for="order-notes">Ghi chú</label>
+          <textarea id="order-notes" rows="3"></textarea>
         </div>
         <div class="form-group">
           <label for="order-total">Tổng tiền</label>
@@ -171,7 +181,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Sản phẩm</th>
+                  <th>Mã sản phẩm</th>
+                  <th>Tên sản phẩm</th>
                   <th>Số lượng</th>
                   <th>Đơn giá</th>
                   <th>Thành tiền</th>
@@ -189,7 +200,6 @@
           <button type="submit" class="save-button" id="saveOrder">Lưu lại</button>
           <button type="button" class="confirm-button" id="confirmOrder">Xác nhận đơn hàng</button>
           <button type="button" class="receive-button" id="receiveOrder">Xác nhận nhập kho</button>
-          <button type="button" class="cancel-button" id="cancelOrder">Hủy</button>
         </div>
       </form>
     </section>
@@ -200,8 +210,7 @@
       <form id="inventorySearchForm" class="inventory-search" role="search">
         <label for="inventory-search-input">Tìm sản phẩm</label>
         <div class="inventory-search-controls">
-          <input type="search" id="inventory-search-input"
-            placeholder="Nhập Mã hoặc Tên sản phẩm" required>
+          <input type="search" id="inventory-search-input" placeholder="Nhập Mã hoặc Tên sản phẩm" required>
           <button type="submit" class="search-button">Tìm kiếm</button>
         </div>
       </form>
@@ -232,7 +241,7 @@
   <div class="modal" id="productModal" hidden>
     <div class="modal-content">
       <div class="modal-header">
-        <h2 id="modalTitle">Thêm sản phẩm</h2>
+        <h2 id="productModalTitle">Thêm sản phẩm</h2>
         <button type="button" class="close-button" id="closeModal" aria-label="Đóng">
           &times;
         </button>
@@ -240,23 +249,35 @@
 
       <form id="productForm">
         <div class="form-group">
-          <label for="title">Tên sản phẩm</label>
-          <input type="text" id="item-title" placeholder="Nhập tên sản phẩm" required>
+          <label for="item-stock">Số lượng <span aria-hidden="true">*</span></label>
+          <input type="number" id="item-stock" placeholder="Nhập số lượng" min="0" step="1" required>
         </div>
 
         <div class="form-group">
-          <label for="price">Giá</label>
+          <label for="item-title">Tên sản phẩm <span aria-hidden="true">*</span></label>
+          <input type="text" id="item-title" placeholder="Nhập tên sản phẩm" pattern=".*\S.*"
+            title="Tên sản phẩm không được để trống" required>
+        </div>
+
+        <div class="form-group">
+          <label for="item-unit">Đơn vị tính <span aria-hidden="true">*</span></label>
+          <input type="text" id="item-unit" placeholder="Ví dụ: cái, hộp, kg" pattern=".*\S.*"
+            title="Đơn vị tính không được để trống" required>
+        </div>
+
+        <div class="form-group" id="productPriceGroup">
+          <label for="item-price">Giá <span aria-hidden="true">*</span></label>
           <input type="number" id="item-price" placeholder="Nhập giá sản phẩm" min="0" step="any" inputmode="decimal"
             required>
         </div>
 
-        <div class="form-group">
-          <label for="image">Đường dẫn hình ảnh</label>
+        <div class="form-group" id="productImageGroup">
+          <label for="item-image">Đường dẫn hình ảnh <span aria-hidden="true">*</span></label>
           <input type="url" id="item-image" placeholder="https://example.com/image.jpg" required>
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="save-button" id="save-btn">Lưu</button>
+          <button type="submit" class="save-button">Lưu</button>
           <button type="button" class="cancel-button" id="cancel-btn">Hủy</button>
         </div>
       </form>
@@ -265,7 +286,7 @@
   <div class="modal" id="adminModal" hidden>
     <div class="modal-content">
       <div class="modal-header">
-        <h2 id="modalTitle">Thêm nhà cung cấp</h2>
+        <h2 id="adminModalTitle">Thêm nhà cung cấp</h2>
         <button type="button" class="close-button" id="adminCloseModal" aria-label="Đóng">
           &times;
         </button>
@@ -273,24 +294,26 @@
 
       <form id="adminForm">
         <div class="form-group">
-          <label for="name">Tên nhà cung cấp</label>
-          <input type="text" id="admin-name" placeholder="Nhập tên nhà cung cấp" required>
+          <label for="admin-name">Tên nhà cung cấp <span aria-hidden="true">*</span></label>
+          <input type="text" id="admin-name" placeholder="Nhập tên nhà cung cấp" pattern=".*\S.*"
+            title="Tên nhà cung cấp không được để trống" required>
         </div>
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="test@gmail.com" step="any" inputmode="email" required>
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" placeholder="test@gmail.com" inputmode="email" required>
         </div>
 
 
 
 
         <div class="form-group">
-          <label for="address">Địa chỉ</label>
-          <input type="text" id="address" placeholder="25/3 Nguyễn Văn Trổi Thành Phố HCM" required>
+          <label for="address">Địa chỉ <span aria-hidden="true">*</span></label>
+          <input type="text" id="address" placeholder="25/3 Nguyễn Văn Trổi Thành Phố HCM" pattern=".*\S.*"
+            title="Địa chỉ không được để trống" required>
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="save-button" id="save-btn">Lưu</button>
+          <button type="submit" class="save-button">Lưu</button>
           <button type="button" class="cancel-button" id="admin-cancel-btn">Hủy</button>
         </div>
       </form>
