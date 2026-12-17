@@ -10,6 +10,7 @@ function showAuthMessage(text, isError = false) {
 }
 
 authForm.addEventListener("submit", async (event) => {
+  const name = document.getElementById("name").value;
   const emailInput = document.getElementById("email").value;
   const passwordInput = document.getElementById("password").value;
   event.preventDefault();
@@ -20,7 +21,7 @@ authForm.addEventListener("submit", async (event) => {
 
   try {
     const response = await fetch(
-      `http://localhost:3000/users?email=${encodeURIComponent(emailInput)}&password=${encodeURIComponent(passwordInput)}`,
+      `http://localhost:3000/users?name=${name}&email=${encodeURIComponent(emailInput)}&password=${encodeURIComponent(passwordInput)}`,
     );
     if (!response.ok) {
       throw new Error(`Authentication request failed: ${response.status}`);
@@ -37,7 +38,7 @@ authForm.addEventListener("submit", async (event) => {
         window.location.href = "index.html";
       }, 1000);
     } else {
-      showAuthMessage("Email hoặc mật khẩu không chính xác!", true);
+      showAuthMessage("Tên, Email hoặc mật khẩu không chính xác!", true);
     }
   } catch (error) {
     console.error("Không thể lưu phiên đăng nhập:", error);

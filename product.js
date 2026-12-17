@@ -83,7 +83,7 @@ async function fetchData() {
         <td>${escapeHtml(index + 1)}</td>
         <td>${escapeHtml(item.title)}</td>
         <td>${escapeHtml(item.unit)}</td>
-        <td>${escapeHtml(item.price ?? "")}</td>
+      
         <td>${escapeHtml(item.stock ?? 0)}</td>
         <td>${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title)}" width="100">` : ""}</td>
         <td>
