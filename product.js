@@ -12,6 +12,7 @@ const addProduct = document.getElementById("addProducts");
 const inputTitle = document.getElementById("item-title");
 const inputUnit = document.getElementById("item-unit");
 const inputStock = document.getElementById("item-stock");
+const stockLabel = document.getElementById("item-stock-label");
 const inputPrice = document.getElementById("item-price");
 const inputImage = document.getElementById("item-image");
 const productPriceGroup = document.getElementById("productPriceGroup");
@@ -54,10 +55,13 @@ function updateProductSaveState() {
   productSaveButton.disabled =
     inputTitle.value.trim() === originalProductValues.title &&
     inputUnit.value.trim() === originalProductValues.unit &&
-    inputStock.value === originalProductValues.stock;
+    inputStock.value === originalProductValues.id;
 }
 
 function setProductFormMode(isEditing) {
+  stockLabel.firstChild.textContent = isEditing ? "Mã sản phẩm " : "Số lượng ";
+  inputStock.placeholder = isEditing ? "Nhập mã sản phẩm" : "Nhập số lượng";
+
   [productPriceGroup, productImageGroup].forEach((group) => {
     group.hidden = isEditing;
     const input = group.querySelector("input");
@@ -80,7 +84,7 @@ async function fetchData() {
     .map((item, index) => {
       const image = Array.isArray(item.images) ? item.images[0] : item.images;
       return `<tr>
-        <td>${escapeHtml(index + 1)}</td>
+        <td>${escapeHtml(item.id)}</td>
         <td>${escapeHtml(item.title)}</td>
         <td>${escapeHtml(item.unit)}</td>
       
@@ -99,13 +103,13 @@ function getProductFormValues() {
   return {
     title: inputTitle.value.trim(),
     unit: inputUnit.value.trim(),
-    stock: Number(inputStock.value),
     ...(editingProductId === null
       ? {
+          stock: Number(inputStock.value),
           price: Number(inputPrice.value),
           images: inputImage.value.trim(),
         }
-      : {}),
+      : { id: inputStock.value }),
   };
 }
 
@@ -148,15 +152,22 @@ async function editProduct(itemId) {
 
     inputTitle.value = product.title ?? "";
     inputUnit.value = product.unit ?? "";
-    inputStock.value = product.stock ?? 0;
+    inputStock.value = product.id ?? "";
     setProductFormMode(true);
     originalProductValues = {
       title: inputTitle.value.trim(),
       unit: inputUnit.value.trim(),
-      stock: inputStock.value,
+      id: inputStock.value,
     };
+
     updateProductSaveState();
+
     productModal.hidden = false;
+    if (inputStock.value.includes(originalProductValues.id)) {
+      showProductMessage("Mã id đã có sẵn", true);
+      document.querySelector(".edit-button").disabled = true;
+      return;
+    }
   } catch (error) {
     console.error("Lỗi tải sản phẩm:", error);
     showProductMessage("Không tải được thông tin sản phẩm", true);

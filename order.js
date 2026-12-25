@@ -1,3 +1,11 @@
+let selectedOrder = sessionStorage.getItem("selectedOrderId");
+sessionStorage.setItem("selectedOrderId", selectedOrder);
+document.getElementById("backToOrders").addEventListener("click", () => {
+  sessionStorage.removeItem("selectedOrderId");
+  selectedOrderId = null;
+  window.location.hash = "order-page";
+});
+
 const orderApiUrl = "http://localhost:3000/orders";
 const productsApiUrl = "http://localhost:3000/products";
 const suppliersApiUrl = "http://localhost:3000/users";
@@ -8,7 +16,6 @@ const supplierNameFilter = document.getElementById("supplier-name-filter");
 const orderDetailForm = document.getElementById("orderDetailForm");
 const orderDetailTitle = document.getElementById("order-detail-title");
 const orderItemsContainer = document.getElementById("order-items");
-
 let orders = [];
 let products = [];
 let suppliers = [];
@@ -306,15 +313,15 @@ function createOrderItemRow(item = {}) {
 
   products.forEach((product) => {
     const option = document.createElement("option");
-    option.value = String(product.id);
-    option.textContent = product.sku || product.id;
+    option.value = Number(product.id);
+    option.textContent = product.id;
     productSelect.appendChild(option);
   });
 
   const matchingProduct = products.find(
     (product) =>
       String(product.id) === String(item.productId || item.id || "") ||
-      (item.productSku && product.id === item.productSku),
+      product.id,
   );
   const selectedProductId = String(
     matchingProduct?.id || item.productId || item.id || "",
@@ -325,7 +332,7 @@ function createOrderItemRow(item = {}) {
   ) {
     const option = document.createElement("option");
     option.value = selectedProductId;
-    option.textContent = item.productSku || selectedProductId;
+    option.textContent = item.id || selectedProductId;
     productSelect.appendChild(option);
   }
   productSelect.value = selectedProductId;
@@ -459,10 +466,9 @@ async function openCreateOrder() {
 }
 
 function openOrderDetail(orderId) {
-  const order = orders.find((item) => item.id === orderId);
+  const order = orders.find((item) => String(item.id) === String(orderId));
   if (!order) {
     showOrderMessage("Không tìm thấy đơn mua hàng.", true);
-    window.location.hash = "order-page";
     return;
   }
 
@@ -511,7 +517,7 @@ function collectOrderData() {
     const product = products.find((item) => String(item.id) === productId);
     return {
       productId,
-      productSku: product?.sku || "",
+      productSku: product?.id || "",
       productName: product?.title || "",
       quantity: Number(row.querySelector(".order-item-quantity").value),
       unitPrice: Number(row.querySelector(".order-item-price").value),
@@ -565,7 +571,7 @@ function validateOrderData(orderData) {
 
 async function persistDraftOrder() {
   const orderData = collectOrderData();
-  if (!validateOrderData(orderData)) return null;
+  if (!validateOrderData(orderData)) return;
 
   const isCreate = orderDetailMode === "create";
   const endpoint = isCreate
@@ -586,7 +592,7 @@ async function persistDraftOrder() {
     orders.push(savedOrder);
   } else {
     orders = orders.map((order) =>
-      order.id === selectedOrderId ? savedOrder : order,
+      String(order.id) === String(selectedOrderId) ? savedOrder : order,
     );
   }
 
@@ -599,6 +605,7 @@ async function persistDraftOrder() {
 
 async function saveDraftOrder(event) {
   event.preventDefault();
+  event.stopPropagation();
 
   try {
     const savedOrder = await persistDraftOrder();
@@ -610,14 +617,14 @@ async function saveDraftOrder(event) {
   }
 }
 
-async function confirmOrder() {
+async function confirmOrder(event) {
+  event.preventDefault();
+  event.stopPropagation();
   if (
     orderDetailMode === "create" ||
     document.getElementById("order-status").value !== "Bản nháp"
-  ) {
-    return;
-  }
-
+  )
+    return true;
   try {
     const savedOrder = await persistDraftOrder();
     if (!savedOrder) return;
@@ -636,22 +643,27 @@ async function confirmOrder() {
 
     const confirmedOrder = await response.json();
     orders = orders.map((order) =>
-      order.id === confirmedOrder.id ? confirmedOrder : order,
+      String(order.id) === String(confirmedOrder.id) ? confirmedOrder : order,
     );
     selectedOrderId = confirmedOrder.id;
     renderOrderList();
     openOrderDetail(confirmedOrder.id);
     showOrderMessage("Xác nhận đơn hàng thành công.");
+    return orders;
   } catch (error) {
     console.error("Lỗi xác nhận đơn hàng:", error);
     showOrderMessage("Không thể xác nhận đơn hàng.", true);
   }
 }
 
-async function receiveOrder() {
-  if (isReceivingOrder) return;
+async function receiveOrder(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (isReceivingOrder) return true;
 
-  const order = orders.find((item) => item.id === selectedOrderId);
+  const order = orders.find(
+    (item) => String(item.id) === String(selectedOrderId),
+  );
   if (!order || order.status !== "Đã xác nhận") return;
 
   if (!order.items || !order.items.length) {
@@ -679,7 +691,6 @@ async function receiveOrder() {
       );
       await fetchOrders();
       openOrderDetail(order.id);
-      return;
     }
 
     for (const item of order.items) {
@@ -747,7 +758,7 @@ async function receiveOrder() {
 
     const receivedOrder = await orderResponse.json();
     orders = orders.map((item) =>
-      item.id === receivedOrder.id ? receivedOrder : item,
+      String(item.id) === String(receivedOrder.id) ? receivedOrder : item,
     );
     renderOrderList();
     openOrderDetail(receivedOrder.id);
@@ -806,5 +817,6 @@ document.getElementById("backToOrders").addEventListener("click", () => {
 });
 window.addEventListener("hashchange", handleOrderRoute);
 
-Promise.all([fetchOrders(), fetchProducts(), fetchSuppliers()]);
-handleOrderRoute();
+Promise.all([fetchOrders(), fetchProducts(), fetchSuppliers()]).then(
+  handleOrderRoute,
+);

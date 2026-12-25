@@ -8,20 +8,33 @@ function showAuthMessage(text, isError = false) {
   messageEl.classList.toggle("error", isError);
   messageEl.style.display = "block";
 }
-
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
 authForm.addEventListener("submit", async (event) => {
-  const name = document.getElementById("name").value;
-  const emailInput = document.getElementById("email").value;
-  const passwordInput = document.getElementById("password").value;
   event.preventDefault();
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const identifier = usernameInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!identifier) {
+    showAuthMessage("Tên, Email hoặc mật khẩu không chính xác!", true);
+    return;
+  }
 
   if (!authForm.reportValidity()) {
     return;
   }
 
   try {
+    const loginField = isEmail(identifier) ? "email" : "name";
+    const params = new URLSearchParams({
+      [loginField]: identifier,
+      password,
+    });
     const response = await fetch(
-      `http://localhost:3000/users?name=${name}&email=${encodeURIComponent(emailInput)}&password=${encodeURIComponent(passwordInput)}`,
+      `http://localhost:3000/users?${params.toString()}`,
     );
     if (!response.ok) {
       throw new Error(`Authentication request failed: ${response.status}`);
