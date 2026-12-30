@@ -16,10 +16,6 @@
         <h2>Quản lý kho</h2>
       </div>
 
-      <nav class="navbar-menu" aria-label="Tài khoản">
-        <p id="textUser"></p>
-        <a href="auth.html" id="logout">Đăng xuất</a>
-      </nav>
     </header>
 
     <nav class="container-page" aria-label="Điều hướng chính">
@@ -32,6 +28,22 @@
         Tồn kho
       </a>
     </nav>
+
+    <nav class="navbar-menu account-menu" aria-label="Tài khoản">
+      <div class="account-profile">
+        <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
+        <p id="textUser"></p>
+      </div>
+      <a href="auth.html" id="logout">
+        <svg class="logout-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v-2H5V6h5V4Zm4.59 4.59L13.17 10H8v4h5.17l1.42 1.41L17 12l-2.41-2.41ZM19 4h-2v16h2V4Z" />
+        </svg>
+        <span>Đăng xuất</span>
+      </a>
+    </nav>
+
   </aside>
 
   <main class="dashboard-main">
@@ -44,6 +56,7 @@
         <table>
           <thead>
             <tr>
+              <th>Số thứ tự</th>
               <th>Mã sản phẩm</th>
               <th>Tên sản phẩm</th>
               <th>Đơn vị tính</th>
@@ -104,6 +117,7 @@
         <table>
           <thead>
             <tr>
+              <th>Số thứ tự</th>
               <th>Mã đơn hàng</th>
               <th>Tên nhà cung cấp</th>
               <th>Ngày mua hàng</th>
@@ -171,6 +185,7 @@
             <table>
               <thead>
                 <tr>
+
                   <th>Mã sản phẩm</th>
                   <th>Tên sản phẩm</th>
                   <th>Số lượng</th>
@@ -226,7 +241,9 @@
         </table>
       </div>
     </section>
+
   </main>
+
 
   <div class="modal" id="productModal" hidden>
     <div class="modal-content">
@@ -331,6 +348,7 @@
       </div>
     </div>
   </div>
+
   <script src="main.js"></script>
   <script src="product.js"></script>
   <script src="admin.js"></script>

@@ -54,13 +54,14 @@ function formatOrderTotal(total) {
   }).format(numericTotal)} ₫`;
 }
 
-function createOrderRow(order) {
+function createOrderRow(order, index) {
   const row = document.createElement("tr");
-  row.tabIndex = 0;
+  row.tabIndex = 1;
   row.dataset.orderId = order.id;
   row.setAttribute("aria-label", `Xem chi tiết đơn hàng ${order.id}`);
 
   const values = [
+    index + 1,
     order.id,
     order.name,
     formatOrderDate(order.date),
@@ -110,7 +111,7 @@ function renderOrderList(data = orders) {
   if (!data.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 6;
+    cell.colSpan = 7;
     cell.className = "empty-table-message";
     cell.textContent = "Không tìm thấy đơn mua hàng phù hợp.";
     row.appendChild(cell);
@@ -118,7 +119,9 @@ function renderOrderList(data = orders) {
     return;
   }
 
-  data.forEach((order) => orderList.appendChild(createOrderRow(order)));
+  data.forEach((order, index) =>
+    orderList.appendChild(createOrderRow(order, index)),
+  );
 }
 
 async function fetchOrders() {
@@ -512,12 +515,12 @@ function collectOrderData() {
       : "");
   const items = Array.from(
     orderItemsContainer.querySelectorAll(".order-item-row"),
-  ).map((row) => {
+  ).map((row, index) => {
     const productId = row.querySelector(".order-item-product").value;
     const product = products.find((item) => String(item.id) === productId);
     return {
       productId,
-      productSku: product?.id || "",
+      productSku: index,
       productName: product?.title || "",
       quantity: Number(row.querySelector(".order-item-quantity").value),
       unitPrice: Number(row.querySelector(".order-item-price").value),

@@ -84,6 +84,7 @@ async function fetchData() {
     .map((item, index) => {
       const image = Array.isArray(item.images) ? item.images[0] : item.images;
       return `<tr>
+        <td>${index + 1}</td>
         <td>${escapeHtml(item.id)}</td>
         <td>${escapeHtml(item.title)}</td>
         <td>${escapeHtml(item.unit)}</td>
