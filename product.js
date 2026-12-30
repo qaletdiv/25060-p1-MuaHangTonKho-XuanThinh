@@ -163,11 +163,6 @@ async function editProduct(itemId) {
     updateProductSaveState();
 
     productModal.hidden = false;
-    if (inputStock.value.includes(originalProductValues.id)) {
-      showProductMessage("Mã id đã có sẵn", true);
-      document.querySelector(".edit-button").disabled = true;
-      return;
-    }
   } catch (error) {
     console.error("Lỗi tải sản phẩm:", error);
     showProductMessage("Không tải được thông tin sản phẩm", true);
